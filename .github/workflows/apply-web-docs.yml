@@ -1,0 +1,19 @@
+name: apply-web-docs-init
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Apply patch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git apply --binary zepa-web-docs-init.patch
+          rm zepa-web-docs-init.patch .github/workflows/apply-web-docs-init.yml
+          git add -A
+          git commit -m "feat: Zepa Web docs"
+          git push

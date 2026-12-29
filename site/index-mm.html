@@ -1,33 +1,137 @@
 <!DOCTYPE html>
-<html lang="my">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Zepa Web documentation (မြန်မာ) — Shape / Action / Screen, dispatch core test-passed, http_serve pending.">
-<title>Zepa Web — Docs (မြန်မာ)</title>
-<style>
-  body { font-family: system-ui, sans-serif; margin: 2rem auto; max-width: 44rem; padding: 0 1rem; line-height: 1.6; }
-  code { background: #8882; padding: .1em .3em; border-radius: .25em; }
-  .status { border: 1px solid #8886; border-radius: .5rem; padding: 1rem; }
-</style>
-</head>
-<body>
-<p><a href="index.html">English</a></p>
-<h1>Zepa Web</h1>
-<p><strong>One declaration, explicit surfaces, per-field control.</strong></p>
-<p>Shape / Action / Screen — MVT with Zepa's own names and
-<code>@</code> screen syntax, vertical slices, explicit wiring.</p>
-<div class="status"><strong>Status:</strong> Dispatch core local test pass။ http_serve builtin pending — runnable server မဟုတ်သေး။ Registry web 0.1.0 live, 0.2.0 re-pack pending။ Inertia protocol-compatible by design, adapter verification pending။ Design v2.3 freeze။</div>
-<h2>Docs</h2>
-<ul>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">Full flow (MM)</a></li>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a></li>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-V2.3.md">v2.3 freeze patch</a></li>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FRONTEND-INTEGRATION.md">React/Vue/Inertia/Vite</a></li>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/HTTP_SERVE.md">http_serve design</a></li>
-  <li><a href="https://github.com/ZepaLang-Dev/zepa-web">Framework repo</a></li>
-</ul>
-<p>Quick start: <code>zepa add web</code> (0.1.0 live), then the
-@ screen blog starter in the framework repo.</p>
-</body>
-</html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Zepa Web Docs — လေ့လာရန် & စတင်ရန်</title><meta name="description" content="Zepa Web docs — learn and start building with Shape / Action / Screen.">
+<style>:root{--bg:#f6f7f9;--card:#fff;--tx:#171b31;--mut:#6b7699;--line:#e4e7ec;--acc:#7c3aed;--acc-tx:#6d28d9;--chip:#f0eafd;--code-bg:#171b31;--code-tx:#e6e9ff;--header:#232842;--amber:#f5b301;--green:#059669;--shadow:0 8px 30px #171b3114}
+[data-theme=dark]{--bg:#11142a;--card:#1b1f3d;--tx:#eef0ff;--mut:#aebadd;--line:#2c3260;--acc:#a78bfa;--acc-tx:#c4b5fd;--chip:#2a2150;--shadow:none}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:var(--bg);color:var(--tx);line-height:1.65}
+a{color:var(--acc-tx);text-decoration:none}a:hover{text-decoration:underline}
+header{position:sticky;top:0;z-index:10;background:var(--header);color:#fff;display:flex;align-items:center;gap:1rem;padding:.7rem 1.2rem}
+.logo{font-weight:800;font-size:1.15rem;color:#fff}.logo span{color:var(--amber)}
+header nav{margin-left:auto;display:flex;gap:1rem;align-items:center}header nav a{color:#dfe3ff}
+.iconbtn{background:#ffffff1a;border:1px solid #ffffff33;color:#fff;border-radius:.5rem;padding:.3rem .6rem;cursor:pointer}
+.layout{display:grid;grid-template-columns:250px 1fr;max-width:1200px;margin:0 auto}
+aside{padding:1.5rem 1rem;position:sticky;top:56px;height:calc(100vh - 56px);overflow:auto}
+aside h4{margin:1.1rem 0 .4rem;color:var(--mut);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+aside a{display:block;padding:.32rem .6rem;border-radius:.45rem;color:var(--tx)}aside a:hover{background:var(--chip);text-decoration:none}
+main{padding:1.5rem 1.4rem 4rem;min-width:0}
+.hero{background:linear-gradient(135deg,#232842,#7c3aed);color:#fff;border-radius:1rem;padding:2.2rem;box-shadow:var(--shadow)}
+.hero h1{margin:.2rem 0;font-size:2.3rem}.hero p{max-width:42rem;color:#e6e9ff}
+.badge{display:inline-block;background:#f5b301;color:#171b31;font-weight:700;border-radius:99px;padding:.15rem .7rem;font-size:.8rem}
+.btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}.btn{background:var(--amber);color:#171b31;font-weight:700;padding:.55rem 1.1rem;border-radius:.6rem}.btn.ghost{background:transparent;color:#fff;border:1px solid #ffffff88}
+.status{border-left:4px solid var(--amber);background:var(--card);border-radius:.6rem;padding:1rem 1.2rem;margin:1.4rem 0;box-shadow:var(--shadow)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:1rem;margin:1rem 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:.9rem;padding:1.1rem;box-shadow:var(--shadow)}.card h3{margin:.2rem 0}
+section{scroll-margin-top:76px;margin-top:2.4rem}h2{border-bottom:2px solid var(--chip);padding-bottom:.35rem}
+pre{background:var(--code-bg);color:var(--code-tx);border-radius:.7rem;padding:1rem;overflow:auto;font-size:.9rem}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}p code,li code{background:var(--chip);padding:.08em .35em;border-radius:.3em}
+table{border-collapse:collapse;width:100%;background:var(--card)}th,td{border:1px solid var(--line);padding:.5rem .7rem;text-align:left}
+.step{display:flex;gap:1rem;margin:1rem 0}.num{flex:0 0 2rem;height:2rem;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center}
+#search{width:100%;padding:.55rem .8rem;border:1px solid var(--line);border-radius:.6rem;background:var(--card);color:var(--tx);margin:.4rem 0 1rem}
+footer{color:var(--mut);text-align:center;padding:2rem}
+@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto}header nav a.hide{display:none}}
+</style></head><body>
+<header><a class="logo" href="#">Zepa <span>Web</span></a>
+<nav><a class="hide" href="#learn">လေ့လာရန်</a><a class="hide" href="#start">စတင်ရန်</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="index.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="ရှာရန်…"><h4>စတင်ရန်</h4><a href="#start">အမြန်စတင်ရန်</a><a href="#install">Install လုပ်ရန်</a><a href="#first-app">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="#learn">အဓိက idea</a><a href="#shape">Shape (model)</a><a href="#action">Action (view)</a><a href="#screen">Screen (template)</a><a href="#routes">Routes & guards</a><a href="#database">Database</a><a href="#frontend">React / Vue / Vite</a><a href="#security">Security</a><h4>Reference</h4><a href="#commands">Commands</a><a href="#status">အခြေအနေနှင့် ကန့်သတ်ချက်</a><a href="#more">Document အပြည့်အစုံ</a></aside>
+<main><div class="hero"><span class="badge">Design frozen v2.3</span><h1>Zepa Web</h1>
+<p><strong>One declaration, explicit surfaces, per-field control.</strong> Shape / Action / Screen — MVT ကို Zepa ကိုယ်ပိုင်နာမည်နဲ့၊ <code>@</code> screen syntax၊ vertical slice၊ explicit wiring။ ပျင်းစရာ CRUD ကို auto generate လုပ်ပြီး custom action ကို auto-guess လုံးဝ မလုပ်ပါ။</p>
+<div class="btns"><a class="btn" href="#start">စတင်ဆောက်ရန်</a><a class="btn ghost" href="#learn">Flow လေ့လာရန်</a></div></div>
+<div class="status"><strong>အခြေအနေ (honest):</strong> dispatch core test pass ပြီးပြီ။ <code>http_serve</code> builtin ကျန်သေးလို့ runnable server မဟုတ်သေးပါ။ Registry <code>web</code> 0.1.0 live၊ 0.2.0 re-pack ကျန်သေး။ Inertia protocol-compatible by design၊ adapter verification ကျန်သေး။ SQLite ပဲ တကယ် run ရသေးပြီး Postgres/MySQL/MongoDB/Redis က driver-ready အဆင့်ပါ။</div>
+<div class="cards">
+<div class="card"><h3>Shape</h3><p>Data ကို တစ်ခါပဲ ကြေညာ။ Admin/API/form/SPA surface တွေကို field အလိုက် explicit ရွေးပါ။</p></div>
+<div class="card"><h3>Action</h3><p>Custom logic က explicit ပဲ — Screen၊ JSON၊ Inertia page တစ်ခုခုကို ကိုယ်တိုင် ရွေးပြန်ပါ။</p></div>
+<div class="card"><h3>Screen</h3><p>ကိုယ်ပိုင် <code>@</code> template syntax၊ default escaped၊ raw က sanitize လုပ်ပြီးသား html field သာ။</p></div>
+<div class="card"><h3>Safe by default</h3><p>Parameterized SQL၊ CSRF၊ server-side session၊ draft row API မှာ မပေါက်။</p></div></div>
+
+<section id="start"><h2>အမြန်စတင်ရန်</h2>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.13.0 release ယူပြီး <code>zepa --version</code> စစ်ပါ။</div></div>
+<div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong><pre>zepa add web</pre></div></div>
+<div class="step"><div class="num">3</div><div><strong>Blog starter run ပါ</strong> — <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> ထဲမှာ ရှိတယ်။ အခုက dispatch demo (<code>GET / 200</code> + API JSON)၊ runnable server က <code>http_serve</code> နဲ့မှ လာမယ်။</div></div></section>
+
+<section id="install"><h2>Install လုပ်ရန်</h2><pre>zepa add web        # registry web 0.1.0 (live)
+zepa search web
+zepa info web</pre><p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum verify လုပ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ အခုက checksum-only ပါ။</p></section>
+
+<section id="first-app"><h2>ပထမဆုံး app</h2><pre>myapp/
+  zepa.toml
+  app.zp
+  schema.lock
+  migrations/
+  features/blog/blog.zp + screens/
+  shared/layout.html
+  public/
+  data/app.db
+  tests/</pre><p>Feature folder တစ်ခုထဲ အကုန်စု (vertical slice) နဲ့ စပါ။ နာလာမှခွဲပါ။ Entry က <code>app.zp</code> တစ်ခုပဲ — settings file မရှိ၊ magic discovery မရှိ။</p></section>
+
+<section id="learn"><h2>လေ့လာရန် — အဓိက idea</h2><p>Shape ကို တစ်ခါကြေညာပြီး ဘယ် surface မှာ ပေါ်မလဲ အတိအကျ ရွေးပါ။ မရေးထားရင် ဘာမှ မပေါ်ပါ။</p>
+<pre>shape Post:
+    title: text required max 200
+    body: text
+    published: bool
+    author: ref User required index
+    expose: admin, api, form
+    hide_from_api: [published]
+    api_where: published: true
+    server_set: [author]</pre></section>
+
+<section id="shape"><h2>Shape (model)</h2><table><tr><th>Control</th><th>အဓိပ္ပာယ်</th></tr>
+<tr><td><code>readonly</code></td><td>Surface ကနေ ဘယ်သူမှ edit မရ</td></tr>
+<tr><td><code>hide_from_api</code></td><td>Field ကို JSON မှာ ဖျောက်</td></tr>
+<tr><td><code>api_where</code></td><td>Row filter — draft row public API မရောက်</td></tr>
+<tr><td><code>api_write</code></td><td>Client ရေးလို့ရတဲ့ field</td></tr>
+<tr><td><code>server_set</code></td><td>Session/token ကနေ server ကထည့်၊ request body က မယူ</td></tr>
+<tr><td><code>guard: login</code></td><td>Surface က login လို</td></tr></table>
+<p>Migration က additive default၊ Safe / Review / Blocked ၃ အဆင့်၊ drop က manual ပဲ။ <code>schema.lock</code> က project root မှာ။</p></section>
+
+<section id="action"><h2>Action (view)</h2><p>Auto CRUD က <code>expose</code> ကနေ generate လုပ်တယ်။ Custom action ကို auto-guess မလုပ်ဘူး — ကိုယ်တိုင်ရေးပြီး response ရွေးပါ:</p>
+<pre>route POST "/post" -&gt; create_post  guard [login, csrf]
+route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
+# plain POST /api/v1/posts က expose: api က auto-generate လုပ်တယ်</pre></section>
+
+<section id="screen"><h2>Screen (template)</h2><p>Zepa ကိုယ်ပိုင် syntax — <code>{% %}</code> မသုံး။ Output default escaped။</p>
+<pre>@layout main
+@for post in posts
+  &lt;h2&gt;@{post.title}&lt;/h2&gt;
+  @if post.published
+    &lt;p&gt;@{post.body}&lt;/p&gt;
+  @else
+    &lt;p&gt;Draft&lt;/p&gt;
+  @endif
+@endfor</pre>
+<p><code>@raw{field}</code> က <code>html</code> field သာ ရပြီး allowlist sanitizer ဖြတ်တယ်။ End tag ခွဲထားလို့ (<code>@endfor</code>၊ <code>@endif</code>) လူနဲ့ AI agent နှစ်ယောက်စလုံး ဖတ်ရလွယ်တယ်။</p></section>
+
+<section id="routes"><h2>Routes &amp; guards</h2><p>Typed param (<code>:id:int</code> — <code>/post/abc</code> ဆို 404)၊ manual route က auto ထက် အရင်၊ conflict ဆို check-time error။ Guard က per-route: browser က <code>[login, csrf]</code>၊ API က <code>[token]</code> (Bearer header သာ၊ CSRF မလို)။ <code>zepa web routes</code> နဲ့ resolved table ကြည့်ပါ။</p></section>
+
+<section id="database"><h2>Database</h2><p>SQLite အခု run ရတယ် (guest <code>db_*</code>၊ parameterized <code>?</code> bind သာ၊ authorizer ကာ)။ ORM relations/queryset ready။ Postgres/MySQL/MongoDB/Redis package တွေက builder/protocol-ready၊ network driver က tcp builtin စောင့်ရမယ် — honest ပြောထားတယ်။</p></section>
+
+<section id="frontend"><h2>React / Vue / Inertia / Vite</h2><p>React/Vue SPA အတွက် backend အဖြစ် သုံးလို့ရတယ်: Inertia-compatible page protocol (shell + <code>data-page</code>၊ နောက်ပိုင်း <code>X-Inertia</code> JSON)၊ shared props၊ partial reload၊ Vite dev proxy နဲ့ production manifest asset tags။ Official npm adapter verification ကျန်သေးတယ်။</p></section>
+
+<section id="security"><h2>Security</h2><ul>
+<li>Escaped screen၊ allowlist-sanitized raw html</li><li>Parameterized SQL၊ identifier validation</li>
+<li>Mass-assignment guard (<code>api_write</code> + <code>server_set</code>)</li>
+<li>Server-side session (opaque cookie id)၊ CSRF form + header၊ login throttle 5/15min</li>
+<li>Weak hashing/debug/<code>schema.lock</code> မရှိရင် ship gate FAIL</li></ul></section>
+
+<section id="commands"><h2>Commands</h2><table><tr><th>Command</th><th>လုပ်တာ</th></tr>
+<tr><td><code>zepa web new</code></td><td>Project scaffold</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (http_serve လို)</td></tr>
+<tr><td><code>zepa web check</code></td><td>Route/shape/screen conflict စစ်</td></tr>
+<tr><td><code>zepa web routes</code></td><td>Resolved route table</td></tr>
+<tr><td><code>zepa web test</code></td><td>Test client၊ server မလို</td></tr>
+<tr><td><code>zepa web ship</code></td><td>Single binary၊ gate ပါ</td></tr></table></section>
+
+<section id="status"><h2>အခြေအနေနှင့် ကန့်သတ်ချက်</h2><p>0.1.0 MVP: SQLite + blog end-to-end။ 0.2: auto API + admin။ 0.3: Postgres driver။ အခု ကျန်သေး: <code>http_serve</code>၊ argon2id builtin (ship gate က SHA-256 ကို block)၊ registry signing၊ Inertia adapter verification၊ SSR။</p></section>
+
+<section id="more"><h2>Document အပြည့်အစုံ</h2><ul>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">Full flow (MM)</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-V2.3.md">v2.3 freeze patch</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FRONTEND-INTEGRATION.md">React/Vue/Inertia/Vite</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/HTTP_SERVE.md">http_serve design</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web">Framework repo</a></li></ul></section></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script>const t=document.getElementById('theme');const saved=localStorage.getItem('zw-theme');if(saved)document.documentElement.dataset.theme=saved;
+t.onclick=()=>{const n=document.documentElement.dataset.theme==='dark'?'light':'dark';document.documentElement.dataset.theme=n;localStorage.setItem('zw-theme',n)};
+const s=document.getElementById('search');s.oninput=()=>{const q=s.value.toLowerCase();document.querySelectorAll('aside a').forEach(a=>a.style.display=a.textContent.toLowerCase().includes(q)?'':'none')};
+</script></body></html>

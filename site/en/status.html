@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Status &amp; limits — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Status &amp; limits">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/status.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a class="active" href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Reference / Status &amp; limits</div>
+<h1>Status &amp; limits</h1>
+<p class="lead">Implemented locally is not verified, and verified is not shipped. This page is the honest ledger.</p>
+<h2>Phases</h2>
+<table><tr><th>Phase</th><th>Scope</th></tr>
+<tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
+<tr><td><strong>0.2</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
+<tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
+<h2>Pending today</h2>
+<ul>
+<li><code>http_serve</code> builtin — dispatch + static-decision core is test-passed, runnable server is not here yet</li>
+<li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
+<li>Registry <code>web</code> 0.2.0 re-pack; index signing (checksum-only today)</li>
+<li>Inertia adapter npm verification; SSR</li>
+<li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
+<li>Session-id CSPRNG builtin</li></ul>
+<h2>Freeze rule</h2>
+<p>No new surfaces until, in order: http_serve + static + clean-machine curl test → argon2id → blog MVP end-to-end → Inertia verification → then announce. Scope discipline is a feature.</p>
+<h2>Full documents</h2>
+<ul>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a> · <a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">အပြည့်အစုံ (MM)</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-V2.3.md">v2.3 freeze patch</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FRONTEND-INTEGRATION.md">Frontend integration</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/HTTP_SERVE.md">http_serve design</a></li></ul>
+<div class="pager"><a href="commands.html">← Commands</a><span></span></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migration များ — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Migration များ">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/migrations.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a class="active" href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Migration များ</div>
+<h1>Migration များ</h1>
+<p class="lead">Migration ကို အဆင့် ၃ ဆင့်နဲ့ plan လုပ်လို့ schema ပြောင်းတာက data ကို တိတ်တိတ် ဖျက်တာ မဖြစ်ဘူး။</p>
+<h2>အဆင့် ၃ ဆင့်</h2>
+<table><tr><th>အဆင့်</th><th>ဥပမာ</th><th>အပြုအမူ</th></tr>
+<tr><td><strong>Safe</strong></td><td>Table အသစ်၊ nullable column အသစ်၊ index အသစ်</td><td>Auto-apply; additive ပဲ</td></tr>
+<tr><td><strong>Review</strong></td><td>Rename၊ constraint တင်းကျပ်၊ type ပြောင်း</td><td>Plan ပြတယ်; လူက confirm လုပ်</td></tr>
+<tr><td><strong>Blocked</strong></td><td>Table/column drop</td><td>Auto ဘယ်တော့မှ မလုပ်; manual migration ပဲ</td></tr></table>
+<h2>schema.lock</h2>
+<p><code>schema.lock</code> က project root မှာ ရှိပြီး version-control လုပ်ထားတယ် — <code>data/</code> ထဲ မဟုတ်ဘူး။ Code မျှော်လင့်တဲ့ schema ကို မှတ်ထားလို့ ပျောက်နေရင်/ဟောင်းနေရင် <code>zepa web check</code> နဲ့ ship gate က fail လုပ်နိုင်တယ်။ Migration တွေလည်း root က <code>migrations/</code> မှာ။</p>
+<h2>Production startup</h2>
+<p>Ship/startup မှာ Safe (additive) migration ပဲ auto-apply လုပ်ပြီး SQLite backup အရင်ယူပြီးမှ လုပ်တယ်။ Review နဲ့ Blocked က ခန့်မှန်းမယ့်အစား ရှင်းလင်းတဲ့ message နဲ့ startup ရပ်တယ်။</p>
+<div class="callout">Rename ရှာတွေ့တာက Review အရာ၊ ခန့်မှန်းချက် မဟုတ်ဘူး: planner က drop-and-add အစား “X ကို Y လို့ rename မလား?” လို့ ပြတယ်။</div>
+<div class="pager"><a href="shape.html">← Shape (model)</a><a href="action.html">Action (view) →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

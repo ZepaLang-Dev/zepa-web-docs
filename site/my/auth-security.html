@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Auth နဲ့ security — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Auth နဲ့ security">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/auth-security.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a class="active" href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Auth နဲ့ security</div>
+<h1>Auth နဲ့ security</h1>
+<p class="lead">Default safe၊ မပြီးသေးတဲ့ gate တစ်ခုကိုလည်း honest: password hashing။</p>
+<h2>ဆောက်တဲ့ အစဉ်</h2>
+<ol><li><code>http_serve</code> minimal + static serving</li>
+<li>Server-side session + CSRF</li>
+<li>argon2id builtin</li>
+<li>Account feature (register/login/reset)</li></ol>
+<p>အဆင့် ၃ မပြီးမချင်း ship ပိတ်ထားတယ်: ship gate က iterated SHA-256 hashing၊ debug mode၊ <code>schema.lock</code> ပျောက်တာမှာ fail ဖြစ်တယ်။ Dev mode မှာ အကျယ်ကြီး သတိပေးတယ်။</p>
+<h2>Session</h2>
+<ul><li>Server-side <code>sessions</code> table; cookie က opaque id ပဲ သယ်၊ row က hash သိမ်း</li>
+<li>Login မှာ id rotate (fixation ကာ)၊ logout မှာ row ဖျက်၊ 14 ရက် expiry</li>
+<li>Cookie: HttpOnly + SameSite=Lax အမြဲ; Secure က prod/https ပဲ၊ dev login က localhost မှာ အလုပ်လုပ်</li>
+<li>Login throttle: 15 မိနစ်အတွင်း 5 ကြိမ် fail ရင် 15 မိနစ် lock</li></ul>
+<h2>Threat table (အကျဉ်း)</h2>
+<table><tr><th>Threat</th><th>ကာကွယ်မှု</th></tr>
+<tr><td>XSS</td><td>Escaped <code>@{}</code>၊ allowlist-sanitized <code>@raw{}</code> html-only</td></tr>
+<tr><td>SQL injection</td><td><code>?</code> bind ပဲ၊ identifier validation</td></tr>
+<tr><td>Mass assignment</td><td><code>api_write</code> + <code>server_set</code></td></tr>
+<tr><td>Draft leak</td><td><code>api_where</code> row filter</td></tr>
+<tr><td>CSRF</td><td>Form field + header၊ token guard header-only</td></tr>
+<tr><td>Brute force</td><td>Login throttle</td></tr>
+<tr><td>Stack leak</td><td>Prod generic error၊ dev file+line page (EN/MM)</td></tr></table>
+<div class="pager"><a href="api.html">← JSON API</a><a href="frontend.html">React / Vue / Inertia / Vite →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>React / Vue / Inertia / Vite — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — React / Vue / Inertia / Vite">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/frontend.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a class="active" href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / React / Vue / Inertia / Vite</div>
+<h1>React / Vue / Inertia / Vite</h1>
+<p class="lead">Zepa Web ကို React/Vue SPA ရဲ့ backend အဖြစ် သုံး — Inertia-compatible page protocol၊ asset အတွက် Vite။</p>
+<div class="callout warn"><strong>Protocol-compatible by design; adapter verification pending</strong> (clean-machine <code>npm install</code> + <code>vite build</code>၊ first-visit hydrate၊ form POST → 303)။ အဲဒီ verification မလုပ်မချင်း JS starter တွေက template ပဲ။ Vite dev/HMR က 0.2 feature; 0.1.0 quick start က @ Screen blog။</div>
+<h2>Page load ပုံ</h2>
+<ol><li>ပထမအကြိမ်: <code>data-page</code> (escaped JSON) + Vite asset tag ပါတဲ့ HTML shell</li>
+<li>Navigation: <code>X-Inertia</code> request → JSON page object <code>{component, props, url, version}</code></li>
+<li>Asset version ဟောင်း → 409 + <code>X-Inertia-Location</code> full reload</li>
+<li>Partial reload က တောင်းတဲ့ prop ပဲ ယူ; lazy prop က လိုမှ evaluate</li></ol>
+<h2>Props safety</h2>
+<p>Shared prop (auth, csrf token, flash) က page တိုင်းမှာ merge ဖြစ်တယ်။ Shape prop က API လိုပဲ <code>api_where</code> + <code>hide_from_api</code> filter ကို ဖြတ်တယ် — draft row က React/Vue props ထဲ မရောက်ဘူး။ Surface ဖွင့်ဖို့ <code>expose</code> မှာ <code>spa</code> ထည့်။</p>
+<h2>Vite</h2>
+<ul><li>Dev: <code>@vite/client</code> + entry tag (လိုရင် React refresh preamble); dev proxy က asset/HMR path ကို Vite၊ page/API/auth ကို Zepa ပို့</li>
+<li>Prod: <code>.vite/manifest.json</code> က hashed CSS/JS + modulepreload tag</li>
+<li>React/vue/svelte အတွက် manifest + <code>/api</code> proxy ပါတဲ့ <code>vite.config</code> generate</li>
+<li>SSR မပါသေး — shell + hydration ပဲ၊ အတိအလင်း ပြောထားတယ်</li></ul>
+<div class="pager"><a href="auth-security.html">← Auth နဲ့ security</a><a href="commands.html">Command များ →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

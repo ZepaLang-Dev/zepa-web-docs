@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Forms &amp; admin — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Forms &amp; admin">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/forms-admin.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a class="active" href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Forms &amp; admin</div>
+<h1>Forms &amp; admin</h1>
+<p class="lead"><code>expose: form</code> generates validation and fields. <code>expose: admin</code> generates a login-guarded admin. Neither invents routes you did not ask for.</p>
+<h2>Forms</h2>
+<p>In 0.1.0, <code>expose: form</code> means generated validation + field generation only — no auto form routes. You write the action, validate with the Shape, and re-render with errors and old input:</p>
+<pre>route GET  "/post/new" -&gt; new_post    guard [login]
+route POST "/post"     -&gt; create_post guard [login, csrf]
+# create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
+<p>Validation covers text/email/int/bool, required, min/max — derived from the Shape, so the form, API and admin can never disagree about what is valid. Every browser form carries <code>@csrf</code>.</p>
+<h2>Admin</h2>
+<ul><li>List table + form fields generated from the Shape, output escaped</li>
+<li>Drafts visible in admin (login-guarded) even though the public API hides them</li>
+<li><code>admin_search</code> fields, bounded pagination (20 default / 100 max) with totals</li>
+<li>Auto admin polish (filters, ordering) is a 0.2 item — basic admin first, honestly labelled</li></ul>
+<div class="callout">Admin is generated from the same declaration as everything else. There is no second admin model to keep in sync.</div>
+<div class="pager"><a href="routes-guards.html">← Routes &amp; guards</a><a href="database.html">Database &amp; ORM →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

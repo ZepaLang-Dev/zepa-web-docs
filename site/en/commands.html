@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commands — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Commands">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/commands.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a class="active" href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Reference / Commands</div>
+<h1>Commands</h1>
+<p class="lead">Six commands cover the whole flow: new → dev → check → routes → test → ship.</p>
+<table><tr><th>Command</th><th>Does</th><th>State</th></tr>
+<tr><td><code>zepa web new</code></td><td>Scaffold a project (blog slice)</td><td>Starter ready</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server, hot reload, request log</td><td>Needs http_serve</td></tr>
+<tr><td><code>zepa web check</code></td><td>Route/shape/screen conflicts, guard and raw-html rules</td><td>Core ready</td></tr>
+<tr><td><code>zepa web routes</code></td><td>Resolved route table (manual, then auto)</td><td>Core ready</td></tr>
+<tr><td><code>zepa web test</code></td><td>Test client — full dispatch without a server</td><td>Core ready</td></tr>
+<tr><td><code>zepa web ship</code></td><td>Single binary (runtime + app + public/ embedded), gated</td><td>Gate ready, server pending</td></tr></table>
+<h2>Ship gate</h2>
+<p><code>ship</code> fails — it does not warn — on weak password hashing, debug mode, missing <code>schema.lock</code>, or a committed secret. Fix the cause; there is no <code>--force</code>.</p>
+<h2>Observability</h2>
+<ul><li>Dev error page: file + line, EN/MM</li>
+<li>Prod: generic error, no stack</li>
+<li>Dev request log: method, path, status, duration ms</li></ul>
+<div class="pager"><a href="frontend.html">← React / Vue / Inertia / Vite</a><a href="status.html">Status &amp; limits →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

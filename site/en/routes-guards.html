@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routes &amp; guards — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Routes &amp; guards">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/routes-guards.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a class="active" href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Routes &amp; guards</div>
+<h1>Routes &amp; guards</h1>
+<p class="lead">Typed routes, manual-over-auto precedence, and guards attached to each route — not global guesswork.</p>
+<h2>Typed params</h2>
+<pre>route GET "/post/:id:int" -&gt; show_post
+# /post/42  -> handler receives int 42
+# /post/abc -> 404, handler never runs</pre>
+<h2>Precedence and conflicts</h2>
+<p>Manual routes are matched before auto-generated CRUD. Duplicate routes, duplicate names, unknown guards and manual/auto collisions are <code>zepa web check</code> errors. <code>zepa web routes</code> prints the resolved table — manual first, then auto — so what runs is never a mystery.</p>
+<h2>Per-route guards</h2>
+<table><tr><th>Guard</th><th>Use</th></tr>
+<tr><td><code>[login, csrf]</code></td><td>Browser form routes (session cookie)</td></tr>
+<tr><td><code>[token]</code></td><td>API routes — <code>Authorization: Bearer</code> header only, no CSRF</td></tr>
+<tr><td><code>security_headers</code></td><td>The only global default</td></tr></table>
+<p>A token carried in a cookie is rejected — that separation is what keeps API routes CSRF-safe by construction. CSRF accepts the <code>@csrf</code> form field or the <code>X-CSRF-TOKEN</code> header (for Inertia XHR). CORS is same-origin by default; cross-origin is opt-in exact origins, and <code>*</code> with credentials is a check error, never emitted.</p>
+<h2>404 vs 405</h2>
+<p>Unknown path → 404. Known path, wrong method → 405 with an <code>Allow</code> header. Reverse routing by name keeps URLs in one place.</p>
+<div class="pager"><a href="screen.html">← Screen (template)</a><a href="forms-admin.html">Forms &amp; admin →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

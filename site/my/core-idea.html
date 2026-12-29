@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>အဓိက idea — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — အဓိက idea">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/core-idea.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a class="active" href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / အဓိက idea</div>
+<h1>အဓိက idea</h1>
+<p class="lead"><strong>ကြေညာချက် တစ်ခု၊ surface အတိအလင်း၊ field တစ်ခုချင်း ထိန်းချုပ်။</strong> ပျင်းစရာ CRUD ကို auto-generate လုပ်။ Custom action ကို ဘယ်တော့မှ auto-guess မလုပ်။</p>
+<h2>Shape / Action / Screen</h2>
+<p>Zepa Web က ကိုယ်ပိုင်နာမည်နဲ့ MVT: <strong>Shape</strong> က model၊ <strong>Action</strong> က view၊ <strong>Screen</strong> က template။ နာမည်တွေ တမင်ရွေးထားတာ — flow က Django/Laravel developer တွေအတွက် ရင်းနှီးပေမယ့် API, syntax, structure က Zepa ကိုယ်ပိုင်။</p>
+<h2>ကြေညာချက် တစ်ခု၊ surface အများ</h2>
+<pre>shape Post:
+    title: text required max 200
+    body: text
+    published: bool
+    author: ref User required index
+    expose: admin, api, form, spa
+    hide_from_api: [published]
+    api_where: published: true
+    server_set: [author]</pre>
+<p>ဒီကြေညာချက်တစ်ခုကနေ admin list/form၊ JSON API၊ form validation၊ SPA props တွေ generate လုပ်နိုင်တယ် — ဒါပေမယ့် <code>expose</code> မှာ ရေးထားတဲ့ surface ပဲ၊ ရေးထားတဲ့ per-field control အတိုင်းပဲ။ Default အနေနဲ့ ဘာမှ မဖွင့်ဘူး။</p>
+<h2>ယူတာနဲ့ ငြင်းတာ</h2>
+<table><tr><th>ဘယ်က</th><th>ယူတယ်</th><th>ငြင်းတယ်</th></tr>
+<tr><td>Django</td><td>MVT ရှင်းလင်းမှု၊ admin၊ migration</td><td>Magic discovery၊ settings ပြန့်ကျဲမှု</td></tr>
+<tr><td>Laravel</td><td>Explicit route၊ guard၊ Vite/Inertia flow</td><td>Facade magic၊ ဝှက်ထားတဲ့ container wiring</td></tr>
+<tr><td>Go</td><td>Single-binary ship၊ deploy ရိုးရှင်း</td><td>CRUD screen တိုင်း boilerplate</td></tr>
+<tr><td>Rust</td><td>Typed param၊ check-time error</td><td>App code အတွက် compile-time ရှုပ်ထွေးမှု</td></tr></table>
+<div class="callout warn">Single binary ဆိုတာ <strong>runtime + app bundle</strong>။ Go အဆင့် မြန်တယ်လို့ရော native-compiled app လို့ပါ မပြောဘူး။</div>
+<div class="pager"><a href="first-app.html">← ပထမဆုံး app</a><a href="shape.html">Shape (model) →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

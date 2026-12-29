@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shape (model) — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Shape (model)">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/shape.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a class="active" href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Shape (model)</div>
+<h1>Shape (model)</h1>
+<p class="lead">A Shape declares data once — fields, types, relations — and exactly how each surface may see and write it.</p>
+<h2>Fields and relations</h2>
+<pre>shape Post:
+    title: text required max 200
+    body: text
+    body_html: html sanitize
+    published: bool
+    author: ref User required index
+    created: datetime auto</pre>
+<p><code>ref</code> is a relation to another Shape. <code>on_delete</code> defaults to <code>restrict</code>; <code>cascade</code>, <code>set_null</code> and <code>set_default</code> must be written explicitly. <code>index</code>, <code>unique</code> and <code>auto</code> are field options, not afterthoughts.</p>
+<h2>Per-field control</h2>
+<table><tr><th>Control</th><th>Meaning</th></tr>
+<tr><td><code>expose: admin, api, form, spa</code></td><td>Which surfaces exist for this Shape</td></tr>
+<tr><td><code>readonly</code></td><td>Nobody edits it through a surface</td></tr>
+<tr><td><code>hide_from_api</code></td><td>Field hidden from JSON output</td></tr>
+<tr><td><code>api_where</code></td><td>Row filter — e.g. drafts never reach the public API</td></tr>
+<tr><td><code>api_write</code></td><td>Fields a client may write</td></tr>
+<tr><td><code>server_set</code></td><td>Set by the server from session/token, never the request body</td></tr>
+<tr><td><code>guard: login</code></td><td>Surface requires login</td></tr>
+<tr><td><code>admin_search</code></td><td>Fields searchable in admin</td></tr></table>
+<div class="callout warn"><strong>Field hiding is not row hiding.</strong> <code>hide_from_api: [published]</code> hides the flag, but a draft's body would still leak without <code>api_where: published: true</code>. Admin (login-guarded) still sees drafts; the public API does not.</div>
+<h2>One model</h2>
+<p>A Shape compiles to the <code>orm</code> package model — DDL, relations and queryset come from the same declaration. You learn one declaration, not two systems.</p>
+<div class="pager"><a href="core-idea.html">← Core idea</a><a href="migrations.html">Migrations →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

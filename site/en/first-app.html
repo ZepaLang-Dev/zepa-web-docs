@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your first app — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Your first app">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/first-app.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a class="active" href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Get started / Your first app</div>
+<h1>Your first app</h1>
+<p class="lead">One feature folder, one entry file, no magic discovery. Start small; split only when it hurts.</p>
+<h2>Project structure</h2>
+<pre>myapp/
+  zepa.toml            # project + web version pin
+  app.zp               # single entry — explicit wiring
+  schema.lock          # committed, at the root
+  migrations/
+  features/
+    blog/
+      blog.zp          # Shape + Action for this feature
+      screens/         # Screen templates for this feature
+  shared/
+    layout.html
+    guards.zp
+  public/              # static files, embedded at ship time
+  data/app.db          # SQLite (gitignored)
+  tests/blog_test.zp
+  frontend/            # optional React/Vue + Vite</pre>
+<h2>Vertical slices</h2>
+<p>Everything for one feature — its Shape, Actions and Screens — lives in one folder. Cross-feature relations are explicit imports; circular imports are a check-time error. There is no settings file listing installed apps and no auto-discovery scanning your folders: <code>app.zp</code> wires exactly what runs.</p>
+<h2>The blog slice</h2>
+<p>The starter blog declares a <code>Post</code> shape, home/detail/API/admin routes, and a dispatch demo. It is the reference for every page in this guide: if a feature cannot be shown end-to-end in the blog, it is not claimed as done.</p>
+<div class="callout">Rule of thumb: <strong>start in one file, split when it hurts.</strong> A feature folder is the first split, not the starting ceremony.</div>
+<div class="pager"><a href="install.html">← Install</a><a href="core-idea.html">Core idea →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

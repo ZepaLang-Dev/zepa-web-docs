@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routes &amp; guards — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Routes &amp; guards">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/routes-guards.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a class="active" href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Routes &amp; guards</div>
+<h1>Routes &amp; guards</h1>
+<p class="lead">Typed route၊ manual က auto ကိုနိုင်၊ guard က route တစ်ခုချင်းမှာ — global ခန့်မှန်းချက် မဟုတ်။</p>
+<h2>Typed param</h2>
+<pre>route GET "/post/:id:int" -&gt; show_post
+# /post/42  -> handler က int 42 ရ
+# /post/abc -> 404၊ handler မ run</pre>
+<h2>Precedence နဲ့ conflict</h2>
+<p>Manual route ကို auto-generated CRUD ထက် အရင် match လုပ်တယ်။ Route ထပ်၊ name ထပ်၊ guard မသိ၊ manual/auto တိုက်တာတွေက <code>zepa web check</code> error။ <code>zepa web routes</code> က resolved table ကို ပြတယ် — manual အရင်၊ ပြီးမှ auto — run မယ့်ဟာ လျှို့ဝှက်ချက် မဟုတ်ဘူး။</p>
+<h2>Route တစ်ခုချင်း guard</h2>
+<table><tr><th>Guard</th><th>အသုံး</th></tr>
+<tr><td><code>[login, csrf]</code></td><td>Browser form route (session cookie)</td></tr>
+<tr><td><code>[token]</code></td><td>API route — <code>Authorization: Bearer</code> header ပဲ၊ CSRF မလို</td></tr>
+<tr><td><code>security_headers</code></td><td>Global default တစ်ခုတည်း</td></tr></table>
+<p>Cookie ထဲက token ကို reject လုပ်တယ် — အဲဒီ ခွဲခြားမှုကပဲ API route တွေကို CSRF-safe ဖြစ်စေတာ။ CSRF က <code>@csrf</code> form field ဒါမှမဟုတ် <code>X-CSRF-TOKEN</code> header (Inertia XHR အတွက်) လက်ခံတယ်။ CORS က same-origin default; cross-origin က opt-in exact origin ပဲ၊ credentials နဲ့ <code>*</code> က check error၊ ဘယ်တော့မှ မထုတ်ဘူး။</p>
+<h2>404 vs 405</h2>
+<p>Path မသိ → 404။ Path သိ၊ method မှား → <code>Allow</code> header နဲ့ 405။ Name နဲ့ reverse routing က URL တွေကို တစ်နေရာတည်း ထားတယ်။</p>
+<div class="pager"><a href="screen.html">← Screen (template)</a><a href="forms-admin.html">Form နဲ့ admin →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

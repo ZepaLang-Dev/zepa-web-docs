@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screen (template) — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Screen (template)">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/screen.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a class="active" href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Screen (template)</div>
+<h1>Screen (template)</h1>
+<p class="lead">Zepa ကိုယ်ပိုင် template syntax — <code>{% %}</code> မဟုတ်။ Default escaped၊ directive အနည်းငယ်ပဲ၊ nesting ဖတ်ရရှင်း။</p>
+<h2>Syntax</h2>
+<pre>@layout main
+@slot title
+  Posts
+@endslot
+
+@for post in posts
+  &lt;h2&gt;@{post.title}&lt;/h2&gt;
+  @if post.published
+    &lt;p&gt;@{post.body}&lt;/p&gt;
+  @else
+    &lt;p&gt;Draft&lt;/p&gt;
+  @endif
+@endfor</pre>
+<table><tr><th>Syntax</th><th>အဓိပ္ပာယ်</th></tr>
+<tr><td><code>@{post.title}</code></td><td>Escaped output (canonical)</td></tr>
+<tr><td><code>@raw{post.body_html}</code></td><td>Raw output — <code>html</code> field ပဲ၊ allowlist-sanitize လုပ်ပြီး</td></tr>
+<tr><td><code>@for/@endfor</code>, <code>@if/@else/@endif</code></td><td>Loop နဲ့ condition၊ end tag ခွဲထား</td></tr>
+<tr><td><code>@layout main</code> + <code>@slot/@yield</code></td><td>Layout inheritance</td></tr>
+<tr><td><code>@include "partials/nav"</code></td><td>Partial (quoted path)</td></tr>
+<tr><td><code>@csrf</code>, <code>@url</code></td><td>CSRF field၊ reverse URL</td></tr></table>
+<h2>Safety စည်းကမ်း</h2>
+<ul><li>Expression က dotted path ပဲ — function call ကို check time မှာ reject လုပ်တယ်။</li>
+<li>Text field မှာ <code>@raw{}</code> က check error; raw output က <strong>allowlist</strong> sanitizer ကို ဖြတ်တယ် (tag <code>p br b i em strong a ul ol li code pre blockquote</code>၊ <code>a[href]</code> http/https/mailto/relative ပဲ)။</li>
+<li>Bare <code>@end</code> ကို reject လုပ်တယ် — <code>@endfor/@endif/@endslot</code> က လူနဲ့ AI agent နှစ်ယောက်စလုံးအတွက် nesting ရှင်းစေတယ်။</li>
+<li>Legacy <code>{{key}}</code> က deprecation warning နဲ့ ဆက် render ဖြစ်တယ်; 0.3.0 မှာ ဖျက်ဖို့ plan။</li>
+<li>Missing variable က dev မှာ raise၊ prod မှာ empty render။</li></ul>
+<div class="pager"><a href="action.html">← Action (view)</a><a href="routes-guards.html">Routes &amp; guards →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

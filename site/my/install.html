@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Install လုပ်ရန် — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Install လုပ်ရန်">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/install.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a class="active" href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / စတင်ရန် / Install လုပ်ရန်</div>
+<h1>Install လုပ်ရန်</h1>
+<p class="lead">Zepa Web က official <code>web</code> package အဖြစ် registry မှာရော၊ သီးသန့် framework repo အဖြစ်ပါ ရှိတယ်။</p>
+<h2>Registry package</h2>
+<pre>zepa add web        # registry web 0.1.0 (live)
+zepa search web     # package ရှာ
+zepa info web       # version, checksum, permission</pre>
+<p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum စစ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ checksum-only ပဲ — CLI က အဲဒါကို ဖုံးမထားဘဲ အတိအလင်း ပြောတယ်။</p>
+<h2>Framework repo</h2>
+<p>Framework source, starter, test, design doc တွေက <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT) မှာ။ Repo tag က source of truth၊ registry package ကို script နဲ့ repo ကနေ publish လုပ်လို့ လက်နဲ့ copy လုပ်ပြီး ကွဲလွဲတာ မရှိဘူး။</p>
+<h2>Version တွေ</h2>
+<table><tr><th>အရာ</th><th>Version</th><th>အခြေအနေ</th></tr>
+<tr><td>Zepa language</td><td>v2.13.0</td><td>Released၊ Linux/Windows/macOS asset</td></tr>
+<tr><td>Registry <code>web</code> package</td><td>0.1.0</td><td>Live; 0.2.0 re-pack (v2.1–v2.3 + SPA) ကျန်</td></tr>
+<tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
+<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ 0.2.0 မထွက်မချင်း project တွေက <code>web = "0.1.0"</code> ပဲ pin ထားတယ်။</div>
+<div class="pager"><a href="quick-start.html">← အမြန်စတင်ရန်</a><a href="first-app.html">ပထမဆုံး app →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

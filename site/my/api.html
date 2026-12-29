@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JSON API — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — JSON API">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/api.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a class="active" href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / JSON API</div>
+<h1>JSON API</h1>
+<p class="lead">Day one ကနေ versioned၊ error format တစ်ခု၊ list bounded။ <code>expose: api</code> က auto CRUD; custom action က explicit။</p>
+<h2>API ပုံစံ</h2>
+<pre>GET    /api/v1/posts            # auto list (api_where ပါ)
+POST   /api/v1/posts            # auto create (api_write + server_set)
+GET    /api/v1/posts/:id:int    # auto detail
+POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
+<h2>Response</h2>
+<pre>{ "data": [ ... ], "next_cursor": 42 }
+{ "error": { "code": "not_found", "message": "Post not found" } }</pre>
+<ul><li>Pagination: cursor-based၊ 20 default / 100 max — unbounded list ဘယ်တော့မှ မထုတ်</li>
+<li>Error: အမြဲ <code>{error:{code,message}}</code>၊ prod မှာ stack trace မပါ</li>
+<li>Auth: <code>Authorization: Bearer</code> header ပဲ; cookie token reject; API route မှာ CSRF မလို</li>
+<li>Draft safety: <code>hide_from_api</code> က field မဖျောက်ခင် <code>api_where</code> က row filter အရင်လုပ်</li></ul>
+<h2>Versioning</h2>
+<p>အစကတည်းက <code>/api/v1/</code> မို့ နောင် v2 က ရှိပြီး client ကို တိတ်တိတ် မချိုးဘူး။ Auto API polish က 0.2 အရာ; အပေါ်က contract က အခု freeze လုပ်ထားလို့ client တွေ ဆောက်လို့ရပြီ။</p>
+<div class="pager"><a href="database.html">← Database နဲ့ ORM</a><a href="auth-security.html">Auth နဲ့ security →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Core idea — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Core idea">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/core-idea.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a class="active" href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Core idea</div>
+<h1>Core idea</h1>
+<p class="lead"><strong>One declaration, explicit surfaces, per-field control.</strong> Auto-generate the boring CRUD. Never auto-guess custom actions.</p>
+<h2>Shape / Action / Screen</h2>
+<p>Zepa Web is MVT with its own names: <strong>Shape</strong> is the model, <strong>Action</strong> is the view, <strong>Screen</strong> is the template. The names are deliberate — the flow is familiar to Django/Laravel developers, but the API, syntax and structure are Zepa's own.</p>
+<h2>One declaration, many surfaces</h2>
+<pre>shape Post:
+    title: text required max 200
+    body: text
+    published: bool
+    author: ref User required index
+    expose: admin, api, form, spa
+    hide_from_api: [published]
+    api_where: published: true
+    server_set: [author]</pre>
+<p>From this one declaration the framework can generate the admin list/form, the JSON API, form validation and SPA props — but only the surfaces you list in <code>expose</code>, and only with the per-field controls you write. Nothing is exposed by default.</p>
+<h2>What is borrowed, what is refused</h2>
+<table><tr><th>From</th><th>Borrowed</th><th>Refused</th></tr>
+<tr><td>Django</td><td>MVT clarity, admin, migrations</td><td>Magic discovery, settings sprawl</td></tr>
+<tr><td>Laravel</td><td>Explicit routes, guards, Vite/Inertia flow</td><td>Facade magic, hidden container wiring</td></tr>
+<tr><td>Go</td><td>Single-binary ship, simple deployment</td><td>Boilerplate for every CRUD screen</td></tr>
+<tr><td>Rust</td><td>Typed params, check-time errors</td><td>Compile-time complexity for app code</td></tr></table>
+<div class="callout warn">Single binary means <strong>runtime + app bundled</strong>. We do not claim Go-level speed or a native-compiled app.</div>
+<div class="pager"><a href="first-app.html">← Your first app</a><a href="shape.html">Shape (model) →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

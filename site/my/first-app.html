@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ပထမဆုံး app — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — ပထမဆုံး app">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/first-app.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a class="active" href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / စတင်ရန် / ပထမဆုံး app</div>
+<h1>ပထမဆုံး app</h1>
+<p class="lead">Feature folder တစ်ခု၊ entry file တစ်ခု၊ magic discovery မရှိ။ သေးသေးစပြီး နာလာမှခွဲ။</p>
+<h2>Project structure</h2>
+<pre>myapp/
+  zepa.toml            # project + web version pin
+  app.zp               # entry တစ်ခု — explicit wiring
+  schema.lock          # root မှာ၊ commit လုပ်
+  migrations/
+  features/
+    blog/
+      blog.zp          # ဒီ feature ရဲ့ Shape + Action
+      screens/         # ဒီ feature ရဲ့ Screen template
+  shared/
+    layout.html
+    guards.zp
+  public/              # static file၊ ship မှာ embed
+  data/app.db          # SQLite (gitignore)
+  tests/blog_test.zp
+  frontend/            # React/Vue + Vite (optional)</pre>
+<h2>Vertical slice</h2>
+<p>Feature တစ်ခုရဲ့ အကုန် — Shape, Action, Screen — folder တစ်ခုထဲ စုထားတယ်။ Feature အချင်းချင်း relation က explicit import၊ circular import က check-time error။ Installed app စာရင်းပါတဲ့ settings file မရှိ၊ folder လိုက်ရှာတဲ့ auto-discovery မရှိ: <code>app.zp</code> က run မယ့်ဟာကို အတိအကျ ချိတ်ထားတယ်။</p>
+<h2>Blog slice</h2>
+<p>Starter blog မှာ <code>Post</code> shape၊ home/detail/API/admin route တွေနဲ့ dispatch demo ပါတယ်။ ဒီ guide ရဲ့ page တိုင်းအတွက် reference ပဲ: feature တစ်ခုကို blog မှာ အစဆုံး မပြနိုင်ရင် ပြီးပြီလို့ မပြောဘူး။</p>
+<div class="callout">စည်းကမ်း: <strong>file တစ်ခုထဲ စပြီး နာလာမှခွဲ။</strong> Feature folder က ပထမဆုံး ခွဲတာဖြစ်ပြီး အစပိုင်း အခမ်းအနား မဟုတ်ဘူး။</div>
+<div class="pager"><a href="install.html">← Install လုပ်ရန်</a><a href="core-idea.html">အဓိက idea →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

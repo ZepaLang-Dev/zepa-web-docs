@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Command များ — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Command များ">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/commands.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a class="active" href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / Reference / Command များ</div>
+<h1>Command များ</h1>
+<p class="lead">Command ၆ ခုက flow အကုန် ကာမိတယ်: new → dev → check → routes → test → ship။</p>
+<table><tr><th>Command</th><th>လုပ်တာ</th><th>အခြေအနေ</th></tr>
+<tr><td><code>zepa web new</code></td><td>Project scaffold (blog slice)</td><td>Starter ready</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server၊ hot reload၊ request log</td><td>http_serve လို</td></tr>
+<tr><td><code>zepa web check</code></td><td>Route/shape/screen conflict၊ guard နဲ့ raw-html စည်းကမ်း</td><td>Core ready</td></tr>
+<tr><td><code>zepa web routes</code></td><td>Resolved route table (manual၊ ပြီးမှ auto)</td><td>Core ready</td></tr>
+<tr><td><code>zepa web test</code></td><td>Test client — server မလိုဘဲ dispatch အပြည့်</td><td>Core ready</td></tr>
+<tr><td><code>zepa web ship</code></td><td>Single binary (runtime + app + public/ embed)၊ gated</td><td>Gate ready၊ server ကျန်</td></tr></table>
+<h2>Ship gate</h2>
+<p><code>ship</code> က သတိပေးတာ မဟုတ် fail ဖြစ်တယ် — weak password hashing၊ debug mode၊ <code>schema.lock</code> ပျောက်၊ secret commit လုပ်ထားရင်။ အကြောင်းရင်း ပြင်; <code>--force</code> မရှိဘူး။</p>
+<h2>Observability</h2>
+<ul><li>Dev error page: file + line၊ EN/MM</li>
+<li>Prod: generic error၊ stack မပါ</li>
+<li>Dev request log: method၊ path၊ status၊ duration ms</li></ul>
+<div class="pager"><a href="frontend.html">← React / Vue / Inertia / Vite</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက် →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

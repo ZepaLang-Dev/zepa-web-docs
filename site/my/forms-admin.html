@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Form နဲ့ admin — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Form နဲ့ admin">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/forms-admin.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a class="active" href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Form နဲ့ admin</div>
+<h1>Form နဲ့ admin</h1>
+<p class="lead"><code>expose: form</code> က validation နဲ့ field generate လုပ်တယ်။ <code>expose: admin</code> က login-guarded admin generate လုပ်တယ်။ နှစ်ခုလုံး မတောင်းတဲ့ route ကို မထွင်ဘူး။</p>
+<h2>Form</h2>
+<p>0.1.0 မှာ <code>expose: form</code> ဆိုတာ generated validation + field generation ပဲ — auto form route မဟုတ်ဘူး။ Action ကိုယ်တိုင်ရေး၊ Shape နဲ့ validate လုပ်၊ error နဲ့ old input နဲ့ ပြန် render:</p>
+<pre>route GET  "/post/new" -&gt; new_post    guard [login]
+route POST "/post"     -&gt; create_post guard [login, csrf]
+# create_post: validate(shape, data) -> errors ? re-render : save + redirect</pre>
+<p>Validation က text/email/int/bool၊ required၊ min/max — Shape ကနေ ဆင်းသက်လို့ form, API, admin က ဘာမှန်လဲ ဆိုတာမှာ ကွဲလွဲလို့ မရဘူး။ Browser form တိုင်းမှာ <code>@csrf</code> ပါတယ်။</p>
+<h2>Admin</h2>
+<ul><li>List table + form field က Shape က generate၊ output escaped</li>
+<li>Public API က ဖျောက်ထားတဲ့ draft ကို admin (login-guarded) မှာ မြင်ရ</li>
+<li><code>admin_search</code> field၊ bounded pagination (20 default / 100 max) total နဲ့</li>
+<li>Admin polish (filter, ordering) က 0.2 အရာ — basic admin အရင်၊ honest label နဲ့</li></ul>
+<div class="callout">Admin က ကျန်တာတွေလိုပဲ ကြေညာချက်တစ်ခုတည်းက generate လုပ်တယ်။ Sync ထားရမယ့် ဒုတိယ admin model မရှိဘူး။</div>
+<div class="pager"><a href="routes-guards.html">← Routes &amp; guards</a><a href="database.html">Database နဲ့ ORM →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

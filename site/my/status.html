@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>အခြေအနေနှင့် ကန့်သတ်ချက် — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — အခြေအနေနှင့် ကန့်သတ်ချက်">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/status.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a class="active" href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / Reference / အခြေအနေနှင့် ကန့်သတ်ချက်</div>
+<h1>အခြေအနေနှင့် ကန့်သတ်ချက်</h1>
+<p class="lead">Local implement ပြီးတာက verified မဟုတ်၊ verified က shipped မဟုတ်။ ဒီ page က honest ledger။</p>
+<h2>Phase တွေ</h2>
+<table><tr><th>Phase</th><th>Scope</th></tr>
+<tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
+<tr><td><strong>0.2</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
+<tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
+<h2>အခု ကျန်တာ</h2>
+<ul>
+<li><code>http_serve</code> builtin — dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
+<li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
+<li>Registry <code>web</code> 0.2.0 re-pack; index signing (အခု checksum-only)</li>
+<li>Inertia adapter npm verification; SSR</li>
+<li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>
+<li>Session-id CSPRNG builtin</li></ul>
+<h2>Freeze စည်းကမ်း</h2>
+<p>Surface အသစ် မထည့်မချင်း အစဉ်: http_serve + static + clean-machine curl test → argon2id → blog MVP အစဆုံး → Inertia verification → ပြီးမှ announce။ Scope discipline က feature တစ်ခု။</p>
+<h2>Document အပြည့်အစုံ</h2>
+<ul>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a> · <a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">အပြည့်အစုံ (MM)</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-V2.3.md">v2.3 freeze patch</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FRONTEND-INTEGRATION.md">Frontend integration</a></li>
+<li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/HTTP_SERVE.md">http_serve design</a></li></ul>
+<div class="pager"><a href="commands.html">← Command များ</a><span></span></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

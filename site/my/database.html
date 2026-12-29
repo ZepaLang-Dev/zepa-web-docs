@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="my"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database နဲ့ ORM — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Database နဲ့ ORM">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index-mm.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../en/database.html">English</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Docs ရှာရန်…"><h4>စတင်ရန်</h4><a href="quick-start.html">အမြန်စတင်ရန်</a><a href="install.html">Install လုပ်ရန်</a><a href="first-app.html">ပထမဆုံး app</a><h4>လေ့လာရန်</h4><a href="core-idea.html">အဓိက idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migration များ</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Form နဲ့ admin</a><a class="active" href="database.html">Database နဲ့ ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth နဲ့ security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Command များ</a><a href="status.html">အခြေအနေနှင့် ကန့်သတ်ချက်</a></aside>
+<main><div class="crumb"><a href="../index-mm.html">Zepa Web Docs</a> / လေ့လာရန် / Database နဲ့ ORM</div>
+<h1>Database နဲ့ ORM</h1>
+<p class="lead">SQLite အခု run ရတယ်။ Postgres, MySQL, MongoDB, Redis က builder/protocol-ready — tcp driver မလာမချင်း honest ပြောထားတယ်။</p>
+<h2>SQLite (run ရ)</h2>
+<ul><li>Guest <code>db_open/exec/query/close</code>၊ တစ်ခါ statement တစ်ခု၊ positional <code>?</code> bind ပဲ</li>
+<li>Authorizer-guarded: ATTACH မရ၊ load_extension မရ၊ PRAGMA write မရ၊ path က workspace အတွင်း</li>
+<li>Cap: handle 8၊ statement 64KiB၊ row 10k၊ 10s — untrusted/WASM အတွက် fail-closed</li></ul>
+<h2>ORM</h2>
+<p><code>orm</code> package က model/field၊ join DDL နဲ့ <code>belongs_to/has_many/many_to_many</code>၊ <code>?</code>-bound SQL ပဲ ထုတ်တဲ့ queryset (<code>filter/exclude/order/limit/offset/select_related</code>) ပေးတယ်။ Shape က orm model အဖြစ် compile ဖြစ်လို့ web နဲ့ non-web code က ကြေညာချက်တစ်ခု မျှသုံးတယ်။</p>
+<h2>ကျန် database (driver-ready)</h2>
+<table><tr><th>Package</th><th>Ready</th><th>စောင့်နေတာ</th></tr>
+<tr><td><code>postgres</code></td><td>DSN၊ <code>$1</code> placeholder၊ upsert၊ transaction</td><td>tcp builtin</td></tr>
+<tr><td><code>mysql</code></td><td>DSN၊ quoting၊ InnoDB/utf8mb4 DDL၊ upsert</td><td>tcp builtin</td></tr>
+<tr><td><code>mongodb</code></td><td>URI၊ filter/update operator၊ aggregation၊ index</td><td>tcp builtin</td></tr>
+<tr><td><code>redis</code></td><td>RESP2 encode/decode၊ command၊ pub/sub၊ cache-aside</td><td>tcp builtin</td></tr></table>
+<div class="callout warn">Abstraction leak ကို နာမည်တပ်ပြောတယ်၊ မဖုံးဘူး: MongoDB မှာ SQL migration မရှိ၊ Redis မှာ table မရှိ။ SQLite ကို အစဆုံး prove အရင်လုပ်; ကျန်တာက တကယ်မချိတ်မချင်း “driver-ready” ပဲ၊ “supported” မဟုတ်ဘူး။</div>
+<div class="pager"><a href="forms-admin.html">← Form နဲ့ admin</a><a href="api.html">JSON API →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

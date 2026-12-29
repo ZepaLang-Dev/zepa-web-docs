@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Database &amp; ORM — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Database &amp; ORM">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/database.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a class="active" href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Database &amp; ORM</div>
+<h1>Database &amp; ORM</h1>
+<p class="lead">SQLite runs today. Postgres, MySQL, MongoDB and Redis are builder/protocol-ready — stated honestly until the tcp driver lands.</p>
+<h2>SQLite (runnable)</h2>
+<ul><li>Guest <code>db_open/exec/query/close</code>, one statement at a time, positional <code>?</code> binds only</li>
+<li>Authorizer-guarded: no ATTACH, no load_extension, no PRAGMA writes, workspace-confined paths</li>
+<li>Caps: 8 handles, 64KiB statements, 10k rows, 10s — fail-closed for untrusted/WASM</li></ul>
+<h2>ORM</h2>
+<p>The <code>orm</code> package provides models/fields, <code>belongs_to/has_many/many_to_many</code> with join DDL, and a queryset (<code>filter/exclude/order/limit/offset/select_related</code>) that emits <code>?</code>-bound SQL only. A Shape compiles to an orm model, so web and non-web code share one declaration.</p>
+<h2>Other databases (driver-ready)</h2>
+<table><tr><th>Package</th><th>Ready</th><th>Waiting on</th></tr>
+<tr><td><code>postgres</code></td><td>DSN, <code>$1</code> placeholders, upsert, transactions</td><td>tcp builtin</td></tr>
+<tr><td><code>mysql</code></td><td>DSN, quoting, InnoDB/utf8mb4 DDL, upsert</td><td>tcp builtin</td></tr>
+<tr><td><code>mongodb</code></td><td>URI, filter/update operators, aggregation, indexes</td><td>tcp builtin</td></tr>
+<tr><td><code>redis</code></td><td>RESP2 encode/decode, commands, pub/sub, cache-aside</td><td>tcp builtin</td></tr></table>
+<div class="callout warn">Abstraction leaks are named, not hidden: MongoDB has no SQL migration, Redis has no tables. SQLite is proven end-to-end first; the rest are “driver-ready”, never “supported” before they connect.</div>
+<div class="pager"><a href="forms-admin.html">← Forms &amp; admin</a><a href="api.html">JSON API →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

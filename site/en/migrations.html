@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Migrations — Zepa Web Docs</title><meta name="description" content="Zepa Web docs — Migrations">
+<link rel="stylesheet" href="../assets/style.css"></head><body>
+<header><a class="logo" href="../index.html">Zepa <span>Web</span></a>
+<nav><a class="hide" href="core-idea.html">Learn</a><a class="hide" href="quick-start.html">Start</a>
+<a href="https://github.com/ZepaLang-Dev/zepa-web">GitHub</a><a href="../my/migrations.html">မြန်မာ</a>
+<button class="iconbtn" id="theme" aria-label="theme">◐</button></nav></header>
+<div class="layout"><aside><input id="search" placeholder="Search docs…"><h4>Get started</h4><a href="quick-start.html">Quick start</a><a href="install.html">Install</a><a href="first-app.html">Your first app</a><h4>Learn</h4><a href="core-idea.html">Core idea</a><a href="shape.html">Shape (model)</a><a class="active" href="migrations.html">Migrations</a><a href="action.html">Action (view)</a><a href="screen.html">Screen (template)</a><a href="routes-guards.html">Routes &amp; guards</a><a href="forms-admin.html">Forms &amp; admin</a><a href="database.html">Database &amp; ORM</a><a href="api.html">JSON API</a><a href="auth-security.html">Auth &amp; security</a><a href="frontend.html">React / Vue / Inertia / Vite</a><h4>Reference</h4><a href="commands.html">Commands</a><a href="status.html">Status &amp; limits</a></aside>
+<main><div class="crumb"><a href="../index.html">Zepa Web Docs</a> / Learn / Migrations</div>
+<h1>Migrations</h1>
+<p class="lead">Migrations are planned in three tiers, so a schema change can never silently destroy data.</p>
+<h2>Three tiers</h2>
+<table><tr><th>Tier</th><th>Examples</th><th>Behaviour</th></tr>
+<tr><td><strong>Safe</strong></td><td>Add table, add nullable column, add index</td><td>Auto-applied; additive only</td></tr>
+<tr><td><strong>Review</strong></td><td>Rename, tighten constraint, change type</td><td>Plan shown; human confirms</td></tr>
+<tr><td><strong>Blocked</strong></td><td>Drop table/column</td><td>Never auto; manual migration only</td></tr></table>
+<h2>schema.lock</h2>
+<p><code>schema.lock</code> lives at the project root and is version-controlled — not in <code>data/</code>. It records the schema the code expects, so <code>zepa web check</code> and the ship gate can fail when it is missing or stale. Migrations live in <code>migrations/</code> at the root too.</p>
+<h2>Production startup</h2>
+<p>On ship/startup, only Safe (additive) migrations auto-apply, and only after a SQLite backup is taken. Review and Blocked changes stop startup with a clear message instead of guessing.</p>
+<div class="callout">Rename detection is a Review item, never a guess: the planner shows “rename X to Y?” rather than drop-and-add.</div>
+<div class="pager"><a href="shape.html">← Shape (model)</a><a href="action.html">Action (view) →</a></div></main></div>
+<footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
+<script src="../assets/site.js"></script></body></html>

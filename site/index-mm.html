@@ -38,7 +38,7 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <main><div class="hero"><span class="badge">Design frozen v2.3</span><h1>Zepa Web</h1>
 <p><strong>One declaration, explicit surfaces, per-field control.</strong> Shape / Action / Screen — MVT ကို Zepa ကိုယ်ပိုင်နာမည်နဲ့၊ <code>@</code> screen syntax၊ vertical slice၊ explicit wiring။ ပျင်းစရာ CRUD ကို auto generate လုပ်ပြီး custom action ကို auto-guess လုံးဝ မလုပ်ပါ။</p>
 <div class="btns"><a class="btn" href="my/quick-start.html">စတင်ဆောက်ရန်</a><a class="btn ghost" href="my/core-idea.html">Flow လေ့လာရန်</a></div></div>
-<div class="status"><strong>အခြေအနေ (honest):</strong> dispatch core test pass ပြီးပြီ။ <code>http_serve</code> builtin ကျန်သေးလို့ runnable server မဟုတ်သေးပါ။ Registry <code>web</code> 0.1.0 live၊ 0.2.0 re-pack ကျန်သေး။ Inertia protocol-compatible by design၊ adapter verification ကျန်သေး။ SQLite ပဲ တကယ် run ရသေးပြီး Postgres/MySQL/MongoDB/Redis က driver-ready အဆင့်ပါ။</div>
+<div class="status"><strong>အခြေအနေ အမှန် (2026-12-31):</strong> Zepa v2.14.0 က Latest (Linux + Windows binary, macOS ကျန်သေး)၊ Zepa Web dispatch core က အဲဒီထဲ ပါတယ်။ <code>http_serve</code> က master မှာ v2.15 အတွက် ရှိပြီး v2.14 ထဲ မပါလို့ v2.14 မှာ runnable server မဟုတ်သေးပါ။ Registry live: 79 packages, <code>web</code> 0.2.0, signing ကျန်သေး။ Inertia protocol-compatible by design၊ adapter verification ကျန်သေး။ SQLite ပဲ တကယ် run ရသေးပြီး Postgres/MySQL/MongoDB/Redis က builder/protocol-ready အဆင့်၊ TCP driver လိုသေးတယ်။</div>
 <div class="cards">
 <div class="card"><h3>Shape</h3><p>Data ကို တစ်ခါပဲ ကြေညာ။ Admin/API/form/SPA surface တွေကို field အလိုက် explicit ရွေးပါ။</p></div>
 <div class="card"><h3>Action</h3><p>Custom logic က explicit ပဲ — Screen၊ JSON၊ Inertia page တစ်ခုခုကို ကိုယ်တိုင် ရွေးပြန်ပါ။</p></div>
@@ -46,11 +46,11 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <div class="card"><h3>Safe by default</h3><p>Parameterized SQL၊ CSRF၊ server-side session၊ draft row API မှာ မပေါက်။</p></div></div>
 
 <section id="start"><h2>အမြန်စတင်ရန်</h2>
-<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.13.0 release ယူပြီး <code>zepa --version</code> စစ်ပါ။</div></div>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.14.0 release (Linux/Windows; macOS ကျန်သေး) ယူပြီး <code>zepa --version</code> စစ်ပါ။</div></div>
 <div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong><pre>zepa add web</pre></div></div>
-<div class="step"><div class="num">3</div><div><strong>Blog starter run ပါ</strong> — <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> ထဲမှာ ရှိတယ်။ အခုက dispatch demo (<code>GET / 200</code> + API JSON)၊ runnable server က <code>http_serve</code> နဲ့မှ လာမယ်။</div></div></section>
+<div class="step"><div class="num">3</div><div><strong>Blog starter run ပါ</strong> — <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> ထဲမှာ ရှိတယ်။ အခုက dispatch demo (<code>GET / 200</code> + API JSON)၊ runnable server က <code>http_serve</code> ပါတဲ့ v2.15 release နဲ့မှ လာမယ် (master မှာရှိ၊ v2.14 ထဲ မပါ)။</div></div></section>
 
-<section id="install"><h2>Install လုပ်ရန်</h2><pre>zepa add web        # registry web 0.1.0 (live)
+<section id="install"><h2>Install လုပ်ရန်</h2><pre>zepa add web        # registry web 0.2.0 (live)
 zepa search web
 zepa info web</pre><p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum verify လုပ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ အခုက checksum-only ပါ။</p></section>
 
@@ -116,13 +116,13 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 
 <section id="commands"><h2>Commands</h2><table><tr><th>Command</th><th>လုပ်တာ</th></tr>
 <tr><td><code>zepa web new</code></td><td>Project scaffold</td></tr>
-<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (http_serve လို)</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (http_serve လို, v2.15)</td></tr>
 <tr><td><code>zepa web check</code></td><td>Route/shape/screen conflict စစ်</td></tr>
 <tr><td><code>zepa web routes</code></td><td>Resolved route table</td></tr>
 <tr><td><code>zepa web test</code></td><td>Test client၊ server မလို</td></tr>
 <tr><td><code>zepa web ship</code></td><td>Single binary၊ gate ပါ</td></tr></table></section>
 
-<section id="status"><h2>အခြေအနေနှင့် ကန့်သတ်ချက်</h2><p>0.1.0 MVP: SQLite + blog end-to-end။ 0.2: auto API + admin။ 0.3: Postgres driver။ အခု ကျန်သေး: <code>http_serve</code>၊ argon2id builtin (ship gate က SHA-256 ကို block)၊ registry signing၊ Inertia adapter verification၊ SSR။</p></section>
+<section id="status"><h2>အခြေအနေနှင့် ကန့်သတ်ချက်</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin (registry <code>web</code> 0.2.0 live); 0.3 Postgres driver။ အခု ကျန်သေး: <code>http_serve</code> release (master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ)၊ argon2id (အခု iterated SHA-256; ship gate က block)၊ registry signing၊ Inertia adapter verification၊ SSR။</p></section>
 
 <section id="more"><h2>Document အပြည့်အစုံ</h2><ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">Full flow (MM)</a></li>

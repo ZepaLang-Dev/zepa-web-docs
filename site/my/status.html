@@ -17,9 +17,9 @@
 <tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
-<li><code>http_serve</code> builtin — dispatch + static-decision core test-pass၊ runnable server မရောက်သေး</li>
+<li><code>http_serve</code> release — master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ; dispatch core က v2.14 ထဲ ပြီး၊ runnable server က v2.15 နဲ့ လာမယ်</li>
 <li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
-<li>Registry <code>web</code> 0.2.0 re-pack; index signing (အခု checksum-only)</li>
+<li>Registry index signing (အခု checksum-only; <code>web</code> 0.2.0 live, 79 packages)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>

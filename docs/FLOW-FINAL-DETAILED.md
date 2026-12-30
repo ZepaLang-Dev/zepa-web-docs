@@ -1,5 +1,18 @@
 # Zepa Web — Final Flow (Full Detailed)
 
+> **Status update (2026-12-31):** the status claims below are
+> historical (written 2026-12-29) and are superseded by this
+> note; the design history is kept intact. Current: Zepa
+> v2.14.0 Latest (Linux + Windows binaries, macOS pending,
+> `self_hosted=false`, B4 partial Linux + Windows only);
+> `http_serve` is on master for v2.15, not in v2.14; registry
+> live 79 packages, `web` 0.2.0 (others 0.1.0), signing
+> pending; Zepa Web dispatch core in v2.14; argon2id pending
+> (iterated SHA-256 now); SQLite runs, postgres/mysql/redis/
+> mongodb builder/protocol-ready, need a TCP driver; Inertia
+> adapter verification pending.
+
+
 > **Name: Zepa Web** (decided by Smith, 2026-12-29)
 > Slogans: **"One declaration, explicit surfaces, per-field control."**
 > **"Auto-generate the boring CRUD. Never auto-guess custom actions."**

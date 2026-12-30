@@ -11,7 +11,7 @@
 <h1>Install</h1>
 <p class="lead">Zepa Web ships as the official <code>web</code> package in the Zepa registry, and as its own framework repo.</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.1.0 (live)
+<pre>zepa add web        # registry web 0.2.0 (live)
 zepa search web     # find packages
 zepa info web       # version, checksum, permissions</pre>
 <p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — verification is checksum-only for now, and the CLI says so instead of pretending otherwise.</p>
@@ -19,10 +19,10 @@ zepa info web       # version, checksum, permissions</pre>
 <p>The framework source, starter, tests and design docs live at <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT). The repo tag is the source of truth; the registry package is published from the repo by script, so the two never drift by hand-copying.</p>
 <h2>Versions</h2>
 <table><tr><th>Thing</th><th>Version</th><th>State</th></tr>
-<tr><td>Zepa language</td><td>v2.13.0</td><td>Released, Linux/Windows/macOS assets</td></tr>
-<tr><td>Registry <code>web</code> package</td><td>0.1.0</td><td>Live; 0.2.0 re-pack (v2.1–v2.3 + SPA) pending</td></tr>
+<tr><td>Zepa language</td><td>v2.14.0</td><td>Latest; Linux + Windows binaries, macOS pending</td></tr>
+<tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry: 79 packages, signing pending)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve + argon2id + blog MVP</td></tr></table>
-<div class="callout">Scaffold pins only live versions. Until 0.2.0 is published, generated projects pin <code>web = "0.1.0"</code>.</div>
+<div class="callout">Scaffold pins only live versions. <code>web</code> 0.2.0 is live, so generated projects pin <code>web = "0.2.0"</code>.</div>
 <div class="pager"><a href="quick-start.html">← Quick start</a><a href="first-app.html">Your first app →</a></div></main></div>
 <footer>Zepa Web · MIT · <a href="https://zepalang-dev.github.io/Zepa-Docs/">Zepa Docs</a> · self_hosted=false</footer>
 <script src="../assets/site.js"></script></body></html>

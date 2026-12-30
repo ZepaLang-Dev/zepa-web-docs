@@ -1,5 +1,18 @@
 # Zepa Web — Final Flow (အသေးစိတ် အပြည့်အစုံ)
 
+> **အခြေအနေ update (2026-12-31):** အောက်က status claim
+> တွေက historical ပါ (2026-12-29 ရေး)၊ ဒီ note က
+> အစားထိုးတယ်; design history ကို ဒီအတိုင်း ထားတယ်။
+> အခု: Zepa v2.14.0 Latest (Linux + Windows binary, macOS
+> ကျန်သေး, `self_hosted=false`, B4 Linux + Windows partial);
+> `http_serve` က master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ;
+> registry live 79 packages, `web` 0.2.0 (ကျန်တာ 0.1.0),
+> signing ကျန်သေး; Zepa Web dispatch core က v2.14 ထဲ;
+> argon2id ကျန်သေး (အခု iterated SHA-256); SQLite run ရ,
+> postgres/mysql/redis/mongodb builder/protocol-ready,
+> TCP driver လို; Inertia adapter verification ကျန်သေး။
+
+
 > **နာမည်: Zepa Web** (Smith ဆုံးဖြတ်၊ 2026-12-29)
 > Slogan: **"One declaration, explicit surfaces, per-field control."**
 > (ကြေညာချက် တစ်ခုတည်း၊ surface ကို အတိအလင်း ရွေး၊ field အလိုက် ထိန်း)

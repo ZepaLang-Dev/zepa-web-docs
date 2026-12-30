@@ -38,7 +38,7 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <main><div class="hero"><span class="badge">Design frozen v2.3</span><h1>Zepa Web</h1>
 <p><strong>One declaration, explicit surfaces, per-field control.</strong> Shape / Action / Screen — MVT with Zepa's own names and <code>@</code> screen syntax, vertical slices, explicit wiring. Auto-generate the boring CRUD. Never auto-guess custom actions.</p>
 <div class="btns"><a class="btn" href="en/quick-start.html">Start building</a><a class="btn ghost" href="en/core-idea.html">Learn the flow</a></div></div>
-<div class="status"><strong>Status (honest):</strong> dispatch core test-passed. <code>http_serve</code> builtin pending — not a runnable server yet. Registry <code>web</code> 0.1.0 live, 0.2.0 re-pack pending. Inertia protocol-compatible by design, adapter verification pending. SQLite is the only runnable database today; Postgres/MySQL/MongoDB/Redis are driver-ready.</div>
+<div class="status"><strong>Status (honest, 2026-12-31):</strong> Zepa v2.14.0 is Latest (Linux + Windows binaries, macOS pending) and the Zepa Web dispatch core is in it. <code>http_serve</code> is on master for v2.15, not in v2.14 — not a runnable server on v2.14 yet. Registry live: 79 packages, <code>web</code> 0.2.0, signing pending. Inertia protocol-compatible by design, adapter verification pending. SQLite is the only runnable database today; Postgres/MySQL/MongoDB/Redis are builder/protocol-ready and need a TCP driver.</div>
 <div class="cards">
 <div class="card"><h3>Shape</h3><p>Declare data once. Expose admin, API, form and SPA surfaces explicitly, field by field.</p></div>
 <div class="card"><h3>Action</h3><p>Custom logic stays explicit — return a Screen, JSON, or an Inertia page.</p></div>
@@ -46,11 +46,11 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <div class="card"><h3>Safe by default</h3><p>Parameterized SQL, CSRF, server-side sessions, draft rows never leak to the API.</p></div></div>
 
 <section id="start"><h2>Quick start</h2>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.13.0 release, then check <code>zepa --version</code>.</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.14.0 release (Linux/Windows; macOS pending), then check <code>zepa --version</code>.</div></div>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong><pre>zepa add web</pre></div></div>
-<div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns <code>GET / 200</code> and API JSON today; the runnable server arrives with <code>http_serve</code>.</div></div></section>
+<div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns <code>GET / 200</code> and API JSON today; the runnable server arrives with the v2.15 release containing <code>http_serve</code> (on master, not in v2.14).</div></div></section>
 
-<section id="install"><h2>Install</h2><pre>zepa add web        # registry web 0.1.0 (live)
+<section id="install"><h2>Install</h2><pre>zepa add web        # registry web 0.2.0 (live)
 zepa search web     # see package info
 zepa info web</pre><p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — checksum-only for now.</p></section>
 
@@ -116,13 +116,13 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 
 <section id="commands"><h2>Commands</h2><table><tr><th>Command</th><th>Does</th></tr>
 <tr><td><code>zepa web new</code></td><td>Scaffold a project</td></tr>
-<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (needs http_serve)</td></tr>
+<tr><td><code>zepa web dev</code></td><td>Dev server + hot reload (needs http_serve, v2.15)</td></tr>
 <tr><td><code>zepa web check</code></td><td>Route/shape/screen conflicts</td></tr>
 <tr><td><code>zepa web routes</code></td><td>Resolved route table</td></tr>
 <tr><td><code>zepa web test</code></td><td>Test client, no server needed</td></tr>
 <tr><td><code>zepa web ship</code></td><td>Single binary, gated</td></tr></table></section>
 
-<section id="status"><h2>Status &amp; limits</h2><p>0.1.0 MVP: SQLite + blog end-to-end. 0.2: auto API + admin. 0.3: Postgres driver. Pending today: <code>http_serve</code>, argon2id builtin (ship gate blocks SHA-256), registry signing, Inertia adapter verification, SSR.</p></section>
+<section id="status"><h2>Status &amp; limits</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin (registry <code>web</code> 0.2.0 live); 0.3 Postgres driver. Pending today: <code>http_serve</code> release (on master for v2.15, not in v2.14), argon2id (iterated SHA-256 now; ship gate blocks it), registry signing, Inertia adapter verification, SSR.</p></section>
 
 <section id="more"><h2>Full documents</h2><ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a></li>

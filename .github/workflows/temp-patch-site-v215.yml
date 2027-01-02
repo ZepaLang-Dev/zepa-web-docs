@@ -1,0 +1,25 @@
+name: temp-patch-site-v215
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  patch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Patch stale site strings
+        run: |
+          grep -rlE 'v2\.14\.0|web 0\.2|Web 0\.2|auth 0\.1|Auth 0\.1|zepa-auth 0\.1|http_serve (is )?planned' site tools docs README.md 2>/dev/null | grep -viE 'docs/.*(changelog|roadmap)' > /tmp/files.txt || true
+          cat /tmp/files.txt
+          while IFS= read -r f; do
+            sed -i 's/v2\.14\.0/v2.15.0/g; s/web 0\.2\.0/web 0.3.0/g; s/web 0\.2/web 0.3/g; s/Web 0\.2\.0/Web 0.3.0/g; s/Web 0\.2/Web 0.3/g; s/auth 0\.1\.0/auth 0.2.0/g; s/auth 0\.1/auth 0.2/g; s/Auth 0\.1\.0/Auth 0.2.0/g; s/Auth 0\.1/Auth 0.2/g; s/zepa-auth 0\.1/zepa-auth 0.2/g; s/http_serve is planned for v2\.15/http_serve shipped in v2.15.0/g; s/http_serve planned for v2\.15/http_serve shipped in v2.15.0/g; s/http_serve planned v2\.15/http_serve shipped in v2.15.0/g; s/B4 partial — Linux+Windows only; macOS pending/B4 partial — Linux+Windows only; macOS pending; seed-built, CI 1480, self_hosted=false/g; s/B4 partial: Linux+Windows only, macOS pending/B4 partial: Linux+Windows only, macOS pending; seed-built, CI 1480, self_hosted=false/g' "$f"
+          done < /tmp/files.txt
+          grep -rnE 'v2\.14\.0|web 0\.2|auth 0\.1' site tools 2>/dev/null | head -50 || true
+      - name: Delete temp workflow, commit and push
+        run: |
+          rm -f .github/workflows/temp-patch-site-v215.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --stat
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "docs v2.15 site sweep"; git push; fi

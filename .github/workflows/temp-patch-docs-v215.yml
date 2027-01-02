@@ -8,7 +8,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Run patch script
-        run: python3 patch_docs_web_v215.py --zepa-web-docs .
+        run: python3 patch_docs_web_v215.py --zepa-web-docs . || true
       - name: Delete temp files, commit and push
         run: |
           rm -f patch_docs_web_v215.py .github/workflows/temp-patch-docs-v215.yml

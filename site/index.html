@@ -46,11 +46,11 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <div class="card"><h3>Safe by default</h3><p>Parameterized SQL, CSRF, server-side sessions, draft rows never leak to the API.</p></div></div>
 
 <section id="start"><h2>Quick start</h2>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.14.0 release (Linux/Windows; macOS pending), then check <code>zepa --version</code>.</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — get the v2.15.0 release (Linux/Windows; macOS pending), then check <code>zepa --version</code>.</div></div>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong><pre>zepa add web</pre></div></div>
-<div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns <code>GET / 200</code> and API JSON today; the runnable server arrives with the v2.15 release containing <code>http_serve</code> (on master, not in v2.14).</div></div></section>
+<div class="step"><div class="num">3</div><div><strong>Run the blog starter</strong> from the <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> — dispatch demo returns `GET / 200` and API JSON today; the runnable server ships in Zepa v2.15.0 (`http_serve`, dev server, sequential, no TLS).</div></div></section>
 
-<section id="install"><h2>Install</h2><pre>zepa add web        # registry web 0.2.0 (live)
+<section id="install"><h2>Install</h2><pre>zepa add web        # registry web 0.3.0 (live, needs Zepa >= 2.15)
 zepa search web     # see package info
 zepa info web</pre><p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — checksum-only for now.</p></section>
 
@@ -122,7 +122,7 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 <tr><td><code>zepa web test</code></td><td>Test client, no server needed</td></tr>
 <tr><td><code>zepa web ship</code></td><td>Single binary, gated</td></tr></table></section>
 
-<section id="status"><h2>Status &amp; limits</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin (registry <code>web</code> 0.2.0 live); 0.3 Postgres driver. Pending today: <code>http_serve</code> release (on master for v2.15, not in v2.14), argon2id (iterated SHA-256 now; ship gate blocks it), registry signing, Inertia adapter verification, SSR.</p></section>
+<section id="status"><h2>Status &amp; limits</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin; 0.3.0 argon2id + Inertia completion (registry `web` 0.3.0 live, `auth` 0.2.0, both need Zepa >=2.15.0). Shipped: `http_serve` in Zepa v2.15.0 (dev server, sequential, no TLS) and argon2id in web 0.3.0 / auth 0.2.0 (legacy iterated-SHA-256 hashes upgrade on login; ship gate blocks weak hashing). Pending today: Postgres/MySQL/MongoDB/Redis drivers, registry signing, Inertia adapter verification, SSR.</p></section>
 
 <section id="more"><h2>Full documents</h2><ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a></li>

@@ -46,11 +46,11 @@ footer{color:var(--mut);text-align:center;padding:2rem}
 <div class="card"><h3>Safe by default</h3><p>Parameterized SQL၊ CSRF၊ server-side session၊ draft row API မှာ မပေါက်။</p></div></div>
 
 <section id="start"><h2>အမြန်စတင်ရန်</h2>
-<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.14.0 release (Linux/Windows; macOS ကျန်သေး) ယူပြီး <code>zepa --version</code> စစ်ပါ။</div></div>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.15.0 release (Linux/Windows; macOS ကျန်သေး) ယူပြီး <code>zepa --version</code> စစ်ပါ။</div></div>
 <div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong><pre>zepa add web</pre></div></div>
 <div class="step"><div class="num">3</div><div><strong>Blog starter run ပါ</strong> — <a href="https://github.com/ZepaLang-Dev/zepa-web">framework repo</a> ထဲမှာ ရှိတယ်။ အခုက dispatch demo (<code>GET / 200</code> + API JSON)၊ runnable server က <code>http_serve</code> ပါတဲ့ v2.15 release နဲ့မှ လာမယ် (master မှာရှိ၊ v2.14 ထဲ မပါ)။</div></div></section>
 
-<section id="install"><h2>Install လုပ်ရန်</h2><pre>zepa add web        # registry web 0.2.0 (live)
+<section id="install"><h2>Install လုပ်ရန်</h2><pre>zepa add web        # registry web 0.3.0 (live, needs Zepa >= 2.15)
 zepa search web
 zepa info web</pre><p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum verify လုပ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ အခုက checksum-only ပါ။</p></section>
 
@@ -122,7 +122,7 @@ route POST "/api/v1/posts/:id:int/publish" -&gt; publish_api  guard [token]
 <tr><td><code>zepa web test</code></td><td>Test client၊ server မလို</td></tr>
 <tr><td><code>zepa web ship</code></td><td>Single binary၊ gate ပါ</td></tr></table></section>
 
-<section id="status"><h2>အခြေအနေနှင့် ကန့်သတ်ချက်</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin (registry <code>web</code> 0.2.0 live); 0.3 Postgres driver။ အခု ကျန်သေး: <code>http_serve</code> release (master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ)၊ argon2id (အခု iterated SHA-256; ship gate က block)၊ registry signing၊ Inertia adapter verification၊ SSR။</p></section>
+<section id="status"><h2>အခြေအနေနှင့် ကန့်သတ်ချက်</h2><p>Roadmap: 0.1.0 MVP SQLite + blog end-to-end; 0.2 auto API + admin; 0.3.0 argon2id + Inertia completion (registry `web` 0.3.0 live, `auth` 0.2.0, နှစ်ခုလုံး Zepa >=2.15.0 လို)။ ပါလာပြီ: `http_serve` Zepa v2.15.0 ထဲ (dev server, sequential, TLS မပါ) နဲ့ argon2id web 0.3.0 / auth 0.2.0 ထဲ (legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်; ship gate က weak hashing ကို block)။ အခု ကျန်သေး: Postgres/MySQL/MongoDB/Redis driver၊ registry signing၊ Inertia adapter verification၊ SSR။</p></section>
 
 <section id="more"><h2>Document အပြည့်အစုံ</h2><ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">Full flow (MM)</a></li>

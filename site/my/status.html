@@ -14,11 +14,11 @@
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
 <tr><td><strong>0.2</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
+<tr><td><strong>0.3.0 (live)</strong></td><td> argon2id + Inertia completion (Zepa >=2.15.0 လို); ကျန်သေး: Postgres driver (tcp နောက်), admin filter/order/pagination, migration rename/review, legacy `{{key}}` ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
 <li><code>http_serve</code> release — master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ; dispatch core က v2.14 ထဲ ပြီး၊ runnable server က v2.15 နဲ့ လာမယ်</li>
-<li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
+<li>argon2id — web 0.3.0 / auth 0.2.0 ထဲ ပါလာပြီ (legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်; ship gate က weak hashing ကို block)</li>
 <li>Registry index signing (အခု checksum-only; <code>web</code> 0.2.0 live, 79 packages)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>

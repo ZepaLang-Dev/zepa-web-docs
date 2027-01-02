@@ -14,17 +14,17 @@
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
 <tr><td><strong>0.2</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
+<tr><td><strong>0.3.0 (live)</strong></td><td> argon2id + Inertia completion (needs Zepa >=2.15.0); still pending: Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy `{{key}}` removal</td></tr></table>
 <h2>Pending today</h2>
 <ul>
 <li><code>http_serve</code> release — on master for v2.15, not in v2.14; dispatch core is in v2.14, runnable server arrives with v2.15</li>
-<li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
+<li>argon2id — shipped in web 0.3.0 / auth 0.2.0 (legacy iterated-SHA-256 hashes upgrade on login; ship gate blocks weak hashing)</li>
 <li>Registry index signing (checksum-only today; <code>web</code> 0.2.0 live, 79 packages)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
 <h2>Freeze rule</h2>
-<p>No new surfaces until, in order: http_serve + static + clean-machine curl test → argon2id → blog MVP end-to-end → Inertia verification → then announce. Scope discipline is a feature.</p>
+<p>`http_serve` (Zepa v2.15.0) and argon2id (web 0.3.0) have shipped; no new surfaces until, in order: blog MVP end-to-end → Inertia adapter verification → then announce. Scope discipline is a feature.</p>
 <h2>Full documents</h2>
 <ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a> · <a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">အပြည့်အစုံ (MM)</a></li>

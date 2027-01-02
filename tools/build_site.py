@@ -45,7 +45,7 @@ zepa info web</pre>
 ("install","Get started","စတင်ရန်","Install","Install လုပ်ရန်","""
 <p class="lead">Zepa Web ships as the official <code>web</code> package in the Zepa registry, and as its own framework repo.</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.2.0 (live)
+<pre>zepa add web        # registry web 0.3.0 (live, needs Zepa >= 2.15)
 zepa search web     # find packages
 zepa info web       # version, checksum, permissions</pre>
 <p>Packages are checksum-verified from the <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a>. Index signing is pending — verification is checksum-only for now, and the CLI says so instead of pretending otherwise.</p>
@@ -56,11 +56,11 @@ zepa info web       # version, checksum, permissions</pre>
 <tr><td>Zepa language</td><td>v2.14.0</td><td>Latest; Linux + Windows binaries, macOS pending</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry: 79 packages, signing pending)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve + argon2id + blog MVP</td></tr></table>
-<div class="callout">Scaffold pins only live versions. <code>web</code> 0.2.0 is live, so generated projects pin <code>web = "0.2.0"</code>.</div>
+<div class="callout">Scaffold pins only live versions. <code>web</code> 0.2.0 is live, so generated projects pin <code>web = "0.3.0"</code>.</div>
 ""","""
 <p class="lead">Zepa Web က official <code>web</code> package အဖြစ် registry မှာရော၊ သီးသန့် framework repo အဖြစ်ပါ ရှိတယ်။</p>
 <h2>Registry package</h2>
-<pre>zepa add web        # registry web 0.2.0 (live)
+<pre>zepa add web        # registry web 0.3.0 (live, needs Zepa >= 2.15)
 zepa search web     # package ရှာ
 zepa info web       # version, checksum, permission</pre>
 <p>Package တွေကို <a href="https://zepalang-dev.github.io/zepa-packages/index.json">official registry (79 packages)</a> ကနေ checksum စစ်ပြီး ယူတယ်။ Index signing ကျန်သေးလို့ checksum-only ပဲ — CLI က အဲဒါကို ဖုံးမထားဘဲ အတိအလင်း ပြောတယ်။</p>
@@ -71,7 +71,7 @@ zepa info web       # version, checksum, permission</pre>
 <tr><td>Zepa language</td><td>v2.14.0</td><td>Latest; Linux + Windows binary, macOS ကျန်သေး</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry: 79 packages, signing ကျန်သေး)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
-<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ <code>web</code> 0.2.0 live ဖြစ်ပြီမို့ project တွေက <code>web = "0.2.0"</code> pin ထားတယ်။</div>
+<div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ <code>web</code> 0.2.0 live ဖြစ်ပြီမို့ project တွေက <code>web = "0.3.0"</code> pin ထားတယ်။</div>
 """),
 ("first-app","Get started","စတင်ရန်","Your first app","ပထမဆုံး app","""
 <p class="lead">One feature folder, one entry file, no magic discovery. Start small; split only when it hurts.</p>
@@ -572,17 +572,17 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static, SQLite, Shape/Action/Screen blog end-to-end, session + CSRF, argon2id, safe-add migrations, new/dev/check/test, single binary</td></tr>
 <tr><td><strong>0.2</strong></td><td>Auto API polish, admin basic+, Vite dev/HMR, Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy <code>{{key}}</code> removal</td></tr></table>
+<tr><td>**0.3.0 (live)**</td><td> argon2id + Inertia completion (needs Zepa >=2.15.0); still pending: Postgres driver (after tcp), admin filter/order/pagination, migration rename/review, legacy `{{key}}` removal</td></tr></table>
 <h2>Pending today</h2>
 <ul>
 <li><code>http_serve</code> release — on master for v2.15, not in v2.14; dispatch core is in v2.14, runnable server arrives with v2.15</li>
-<li>argon2id/bcrypt builtin — ship gate blocks SHA-256 until then</li>
+<li>argon2id — shipped in web 0.3.0 / auth 0.2.0 (legacy iterated-SHA-256 hashes upgrade on login; ship gate blocks weak hashing)</li>
 <li>Registry index signing (checksum-only today; <code>web</code> 0.2.0 live, 79 packages)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network drivers (tcp builtin)</li>
 <li>Session-id CSPRNG builtin</li></ul>
 <h2>Freeze rule</h2>
-<p>No new surfaces until, in order: http_serve + static + clean-machine curl test → argon2id → blog MVP end-to-end → Inertia verification → then announce. Scope discipline is a feature.</p>
+<p>`http_serve` (Zepa v2.15.0) and argon2id (web 0.3.0) have shipped; no new surfaces until, in order: blog MVP end-to-end → Inertia adapter verification → then announce. Scope discipline is a feature.</p>
 <h2>Full documents</h2>
 <ul>
 <li><a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED.md">Full flow (EN)</a> · <a href="https://github.com/ZepaLang-Dev/zepa-web-docs/blob/main/docs/FLOW-FINAL-DETAILED_MM.md">အပြည့်အစုံ (MM)</a></li>
@@ -595,11 +595,11 @@ POST   /api/v1/posts/:id:int/publish   # custom action [token]</pre>
 <table><tr><th>Phase</th><th>Scope</th></tr>
 <tr><td><strong>0.1.0 MVP</strong></td><td>http_serve minimal + static၊ SQLite၊ Shape/Action/Screen blog အစဆုံး၊ session + CSRF၊ argon2id၊ safe-add migration၊ new/dev/check/test၊ single binary</td></tr>
 <tr><td><strong>0.2</strong></td><td>Auto API polish၊ admin basic+၊ Vite dev/HMR၊ Inertia adapter verified</td></tr>
-<tr><td><strong>0.3</strong></td><td>Postgres driver (tcp နောက်)၊ admin filter/order/pagination၊ migration rename/review၊ legacy <code>{{key}}</code> ဖျက်</td></tr></table>
+<tr><td>**0.3.0 (live)**</td><td> argon2id + Inertia completion (Zepa >=2.15.0 လို); ကျန်သေး: Postgres driver (tcp နောက်), admin filter/order/pagination, migration rename/review, legacy `{{key}}` ဖျက်</td></tr></table>
 <h2>အခု ကျန်တာ</h2>
 <ul>
 <li><code>http_serve</code> release — master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ; dispatch core က v2.14 ထဲ ပြီး၊ runnable server က v2.15 နဲ့ လာမယ်</li>
-<li>argon2id/bcrypt builtin — အဲဒီအထိ ship gate က SHA-256 ကို ပိတ်ထား</li>
+<li>argon2id — web 0.3.0 / auth 0.2.0 ထဲ ပါလာပြီ (legacy iterated-SHA-256 hash က login မှာ upgrade ဖြစ်; ship gate က weak hashing ကို block)</li>
 <li>Registry index signing (အခု checksum-only; <code>web</code> 0.2.0 live, 79 packages)</li>
 <li>Inertia adapter npm verification; SSR</li>
 <li>Postgres/MySQL/MongoDB/Redis network driver (tcp builtin)</li>

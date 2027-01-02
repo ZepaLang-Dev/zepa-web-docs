@@ -3,7 +3,7 @@
 > **အခြေအနေ update (2026-12-31):** အောက်က status claim
 > တွေက historical ပါ (2026-12-29 ရေး)၊ ဒီ note က
 > အစားထိုးတယ်; design history ကို ဒီအတိုင်း ထားတယ်။
-> အခု: Zepa v2.14.0 Latest (Linux + Windows binary, macOS
+> အခု: Zepa v2.15.0 Latest (Linux + Windows binary, macOS
 > ကျန်သေး, `self_hosted=false`, B4 Linux + Windows partial);
 > `http_serve` က master မှာ v2.15 အတွက်၊ v2.14 ထဲ မပါ;
 > registry live 79 packages, `web` 0.2.0 (ကျန်တာ 0.1.0),

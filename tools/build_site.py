@@ -13,7 +13,7 @@ SITE = ROOT / "site"
 PAGES = [
 ("quick-start","Get started","စတင်ရန်","Quick start","အမြန်စတင်ရန်","""
 <p class="lead">From zero to a working blog dispatch in three steps. Zepa Web is Shape / Action / Screen — declare data once, expose surfaces explicitly.</p>
-<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.14.0 release for your platform (Linux/Windows binaries; macOS pending), put <code>zepa</code> on your PATH, and verify:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Install Zepa</strong> — download the v2.15.0 release for your platform (Linux/Windows binaries; macOS pending), put <code>zepa</code> on your PATH, and verify:</div></div>
 <pre>zepa --version
 # zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Add the web package</strong> from the official registry:</div></div>
@@ -28,7 +28,7 @@ zepa info web</pre>
 <li><a href="frontend.html">React / Vue / Vite</a> — SPA frontend on a Zepa backend</li></ul>
 ""","""
 <p class="lead">သုညကနေ blog dispatch အလုပ်လုပ်တဲ့အထိ အဆင့် ၃ ဆင့်ပဲ။ Zepa Web က Shape / Action / Screen — data ကို တစ်ခါပဲ ကြေညာ၊ surface တွေကို အတိအလင်း ဖွင့်ပြ။</p>
-<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.14.0 release ကို download လုပ် (Linux/Windows binary; macOS ကျန်သေး)၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
+<div class="step"><div class="num">1</div><div><strong>Zepa install လုပ်ပါ</strong> — v2.15.0 release ကို download လုပ် (Linux/Windows binary; macOS ကျန်သေး)၊ <code>zepa</code> ကို PATH ထဲထည့်၊ စစ်ပါ:</div></div>
 <pre>zepa --version
 # zepa 2.14.0 (native)</pre>
 <div class="step"><div class="num">2</div><div><strong>Web package ထည့်ပါ</strong> official registry ကနေ:</div></div>
@@ -53,7 +53,7 @@ zepa info web       # version, checksum, permissions</pre>
 <p>The framework source, starter, tests and design docs live at <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT). The repo tag is the source of truth; the registry package is published from the repo by script, so the two never drift by hand-copying.</p>
 <h2>Versions</h2>
 <table><tr><th>Thing</th><th>Version</th><th>State</th></tr>
-<tr><td>Zepa language</td><td>v2.14.0</td><td>Latest; Linux + Windows binaries, macOS pending</td></tr>
+<tr><td>Zepa language</td><td>v2.15.0</td><td>Latest; Linux + Windows binaries, macOS pending</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry: 79 packages, signing pending)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>No new surfaces until http_serve + argon2id + blog MVP</td></tr></table>
 <div class="callout">Scaffold pins only live versions. <code>web</code> 0.2.0 is live, so generated projects pin <code>web = "0.3.0"</code>.</div>
@@ -68,7 +68,7 @@ zepa info web       # version, checksum, permission</pre>
 <p>Framework source, starter, test, design doc တွေက <a href="https://github.com/ZepaLang-Dev/zepa-web">ZepaLang-Dev/zepa-web</a> (MIT) မှာ။ Repo tag က source of truth၊ registry package ကို script နဲ့ repo ကနေ publish လုပ်လို့ လက်နဲ့ copy လုပ်ပြီး ကွဲလွဲတာ မရှိဘူး။</p>
 <h2>Version တွေ</h2>
 <table><tr><th>အရာ</th><th>Version</th><th>အခြေအနေ</th></tr>
-<tr><td>Zepa language</td><td>v2.14.0</td><td>Latest; Linux + Windows binary, macOS ကျန်သေး</td></tr>
+<tr><td>Zepa language</td><td>v2.15.0</td><td>Latest; Linux + Windows binary, macOS ကျန်သေး</td></tr>
 <tr><td>Registry <code>web</code> package</td><td>0.2.0</td><td>Live (registry: 79 packages, signing ကျန်သေး)</td></tr>
 <tr><td>Design</td><td>v2.3 freeze</td><td>http_serve + argon2id + blog MVP မပြီးမချင်း surface အသစ် မထည့်</td></tr></table>
 <div class="callout">Scaffold က live version ပဲ pin လုပ်တယ်။ <code>web</code> 0.2.0 live ဖြစ်ပြီမို့ project တွေက <code>web = "0.3.0"</code> pin ထားတယ်။</div>

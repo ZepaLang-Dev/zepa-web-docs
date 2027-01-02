@@ -3,7 +3,7 @@
 > **Status update (2026-12-31):** the status claims below are
 > historical (written 2026-12-29) and are superseded by this
 > note; the design history is kept intact. Current: Zepa
-> v2.14.0 Latest (Linux + Windows binaries, macOS pending,
+> v2.15.0 Latest (Linux + Windows binaries, macOS pending,
 > `self_hosted=false`, B4 partial Linux + Windows only);
 > `http_serve` is on master for v2.15, not in v2.14; registry
 > live 79 packages, `web` 0.2.0 (others 0.1.0), signing
@@ -106,6 +106,6 @@ JS side is unexecuted; the Zepa protocol side is test-covered.
    `npm install` + `vite build`, first visit hydrate, form POST
    -> 303 with X-CSRF-TOKEN header (guard accepts it since v2.3).
    Wording until then: protocol-compatible by design.
-6. Next (parent/Browser): web 0.2.0 re-pack (v2.1+v2.2+v2.3+SPA) →
+6. Next (parent/Browser): web 0.3.0 re-pack (v2.1+v2.2+v2.3+SPA) →
    registry push → docs EN/MM + Discussion #28 → separate
    framework repo + docs repo per Smith, main Zepa docs entry.

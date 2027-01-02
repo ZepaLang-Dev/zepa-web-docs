@@ -1,6 +1,6 @@
 # http_serve — design (prep, not implemented)
 
-> **Status update (2026-12-31):** the status claims below are
+> **Status update (2027-01-02):** the status claims below are
 > historical (written 2026-12-29) and are superseded by this
 > note; the design history is kept intact. Current: Zepa
 > v2.15.0 Latest (Linux + Windows binaries, macOS pending,
